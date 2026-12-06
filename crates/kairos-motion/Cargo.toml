@@ -1,0 +1,12 @@
+[package]
+name = "kairos-motion"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "P1 Motion Triad Estimator: pyramidal block flow, forward-backward consistency, velocity priors."
+
+[dependencies]
+kairos-core = { path = "../kairos-core" }
+rayon = { workspace = true }
+serde = { workspace = true }

@@ -1,0 +1,369 @@
+{
+  "project": "KAIROS",
+  "version": "2.0.0",
+  "timestamp_utc": "2026-12-06T17:41:20Z",
+  "tagline": "Motion Synthesis at the Speed of Perception",
+  "hardware": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "logical_cores": 16,
+    "ram_gb": 15.7,
+    "os": "Microsoft Windows 11 Pro x86_64 (windows)",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "total_mb": 6144.0,
+      "used_mb": 488.0,
+      "temp_c": 44.66,
+      "clock_mhz": 255.0,
+      "util_pct": 33.0,
+      "power_w": 5.2,
+      "power_limit_w": 0.0,
+      "driver": "621.24",
+      "cuda": "13.5"
+    }
+  },
+  "wgpu_adapters": [
+    {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "backend": "Vulkan",
+      "device_type": "DiscreteGpu",
+      "driver": "NVIDIA",
+      "driver_info": "621.24",
+      "vendor": 4318,
+      "max_compute_invocations": 1024,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 4602573266053236711
+    },
+    {
+      "name": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+      "backend": "Vulkan",
+      "device_type": "IntegratedGpu",
+      "driver": "Intel Corporation",
+      "driver_info": "101.6733",
+      "vendor": 32902,
+      "max_compute_invocations": 1024,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 1141838423100753919
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "backend": "Dx12",
+      "device_type": "DiscreteGpu",
+      "driver": "32.0.16.2124",
+      "driver_info": "",
+      "vendor": 4318,
+      "max_compute_invocations": 768,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 3481431490671150951
+    },
+    {
+      "name": "Intel(R) UHD Graphics",
+      "backend": "Dx12",
+      "device_type": "IntegratedGpu",
+      "driver": "32.0.101.6733",
+      "driver_info": "",
+      "vendor": 32902,
+      "max_compute_invocations": 768,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 22666976850610023
+    },
+    {
+      "name": "Microsoft Basic Render Driver",
+      "backend": "Dx12",
+      "device_type": "Cpu",
+      "driver": "10.0.26100.9818",
+      "driver_info": "",
+      "vendor": 5140,
+      "max_compute_invocations": 768,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 3481431490671150951
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2",
+      "backend": "Gl",
+      "device_type": "Other",
+      "driver": "",
+      "driver_info": "4.6.0 NVIDIA 621.24",
+      "vendor": 4318,
+      "max_compute_invocations": 1024,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 31550451853821039
+    }
+  ],
+  "gpu_info": {
+    "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "backend": "Vulkan",
+    "device_type": "DiscreteGpu",
+    "driver": "NVIDIA",
+    "driver_info": "621.24",
+    "vendor": 4318,
+    "timestamp_supported": true,
+    "max_storage_buffers": 1048576,
+    "max_compute_invocations": 1024,
+    "max_texture_dimension_2d": 32768
+  },
+  "frames_per_run": 120,
+  "source_fps": 60.0,
+  "runs": [
+    {
+      "resolution": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "mode": "competitive",
+      "synthesis": "extrapolate",
+      "multiplier": 2,
+      "frames": 120,
+      "e2e_latency_ms": {
+        "mean": 12.97,
+        "median": 12.678,
+        "p95": 19.548,
+        "p99": 21.624,
+        "min": 8.257,
+        "max": 25.84,
+        "std": 4.225
+      },
+      "gpu_kernel_ms": {
+        "mean": 1.467,
+        "median": 1.351,
+        "p95": 4.787,
+        "p99": 6.104,
+        "min": 0.206,
+        "max": 6.301,
+        "std": 1.555
+      },
+      "flow_fwd_ms": 0.52,
+      "flow_bwd_ms": 0.494,
+      "warp_ms": 0.454,
+      "upload_ms": 6.494,
+      "readback_ms": 6.326,
+      "e2e_throughput_fps": 77.1,
+      "kernel_throughput_fps": 681.66,
+      "quality": {
+        "psnr_db": 34.376,
+        "ssim": 0.994,
+        "temporal_flicker": 0.004
+      },
+      "gpu": {
+        "util_pct_max": 33.0,
+        "temp_c_max": 46.1,
+        "clock_mhz_max": 1492.0,
+        "vram_used_mb_max": 525.0,
+        "vram_used_mb_start": 525.0,
+        "vram_delta_mb": 0.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 7.3
+      },
+      "timestamps": true,
+      "notes": "MEASURED on the wgpu compute pipeline: shared-memory SAD block matching (fwd+bwd) plus a single fused warp/detail kernel. e2e_latency_ms includes host pack, texture upload and readback; gpu_kernel_ms is the timestamped device window only."
+    },
+    {
+      "resolution": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "mode": "quality",
+      "synthesis": "interpolate",
+      "multiplier": 2,
+      "frames": 120,
+      "e2e_latency_ms": {
+        "mean": 17.711,
+        "median": 17.485,
+        "p95": 21.604,
+        "p99": 22.209,
+        "min": 13.498,
+        "max": 22.315,
+        "std": 2.117
+      },
+      "gpu_kernel_ms": {
+        "mean": 4.152,
+        "median": 3.811,
+        "p95": 7.424,
+        "p99": 8.851,
+        "min": 2.006,
+        "max": 9.653,
+        "std": 1.902
+      },
+      "flow_fwd_ms": 1.376,
+      "flow_bwd_ms": 1.411,
+      "warp_ms": 1.365,
+      "upload_ms": 6.58,
+      "readback_ms": 10.968,
+      "e2e_throughput_fps": 56.46,
+      "kernel_throughput_fps": 240.85,
+      "quality": {
+        "psnr_db": 35.063,
+        "ssim": 0.995,
+        "temporal_flicker": 0.004
+      },
+      "gpu": {
+        "util_pct_max": 41.0,
+        "temp_c_max": 45.6,
+        "clock_mhz_max": 457.0,
+        "vram_used_mb_max": 526.0,
+        "vram_used_mb_start": 526.0,
+        "vram_delta_mb": 0.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 5.6
+      },
+      "timestamps": true,
+      "notes": "MEASURED on the wgpu compute pipeline: shared-memory SAD block matching (fwd+bwd) plus a single fused warp/detail kernel. e2e_latency_ms includes host pack, texture upload and readback; gpu_kernel_ms is the timestamped device window only."
+    },
+    {
+      "resolution": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "mode": "competitive",
+      "synthesis": "extrapolate",
+      "multiplier": 2,
+      "frames": 120,
+      "e2e_latency_ms": {
+        "mean": 34.502,
+        "median": 33.226,
+        "p95": 41.782,
+        "p99": 67.377,
+        "min": 27.351,
+        "max": 81.767,
+        "std": 7.255
+      },
+      "gpu_kernel_ms": {
+        "mean": 5.652,
+        "median": 4.762,
+        "p95": 8.931,
+        "p99": 18.765,
+        "min": 3.064,
+        "max": 25.452,
+        "std": 3.172
+      },
+      "flow_fwd_ms": 1.978,
+      "flow_bwd_ms": 1.862,
+      "warp_ms": 1.811,
+      "upload_ms": 14.495,
+      "readback_ms": 19.844,
+      "e2e_throughput_fps": 28.98,
+      "kernel_throughput_fps": 176.93,
+      "quality": {
+        "psnr_db": 33.007,
+        "ssim": 0.993,
+        "temporal_flicker": 0.004
+      },
+      "gpu": {
+        "util_pct_max": 41.0,
+        "temp_c_max": 45.7,
+        "clock_mhz_max": 570.0,
+        "vram_used_mb_max": 568.0,
+        "vram_used_mb_start": 568.0,
+        "vram_delta_mb": 0.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 5.6
+      },
+      "timestamps": true,
+      "notes": "MEASURED on the wgpu compute pipeline: shared-memory SAD block matching (fwd+bwd) plus a single fused warp/detail kernel. e2e_latency_ms includes host pack, texture upload and readback; gpu_kernel_ms is the timestamped device window only."
+    },
+    {
+      "resolution": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "mode": "quality",
+      "synthesis": "interpolate",
+      "multiplier": 2,
+      "frames": 120,
+      "e2e_latency_ms": {
+        "mean": 36.596,
+        "median": 34.815,
+        "p95": 41.828,
+        "p99": 81.34,
+        "min": 29.17,
+        "max": 91.502,
+        "std": 9.701
+      },
+      "gpu_kernel_ms": {
+        "mean": 8.174,
+        "median": 7.016,
+        "p95": 13.241,
+        "p99": 31.807,
+        "min": 4.256,
+        "max": 34.0,
+        "std": 5.306
+      },
+      "flow_fwd_ms": 2.82,
+      "flow_bwd_ms": 2.809,
+      "warp_ms": 2.545,
+      "upload_ms": 14.426,
+      "readback_ms": 22.015,
+      "e2e_throughput_fps": 27.33,
+      "kernel_throughput_fps": 122.34,
+      "quality": {
+        "psnr_db": 33.534,
+        "ssim": 0.994,
+        "temporal_flicker": 0.004
+      },
+      "gpu": {
+        "util_pct_max": 37.0,
+        "temp_c_max": 46.0,
+        "clock_mhz_max": 570.0,
+        "vram_used_mb_max": 553.0,
+        "vram_used_mb_start": 548.0,
+        "vram_delta_mb": 5.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 4.9
+      },
+      "timestamps": true,
+      "notes": "MEASURED on the wgpu compute pipeline: shared-memory SAD block matching (fwd+bwd) plus a single fused warp/detail kernel. e2e_latency_ms includes host pack, texture upload and readback; gpu_kernel_ms is the timestamped device window only."
+    },
+    {
+      "resolution": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "mode": "offline",
+      "synthesis": "interpolate",
+      "multiplier": 2,
+      "frames": 120,
+      "e2e_latency_ms": {
+        "mean": 12.449,
+        "median": 9.369,
+        "p95": 24.583,
+        "p99": 30.446,
+        "min": 8.506,
+        "max": 32.398,
+        "std": 5.161
+      },
+      "gpu_kernel_ms": {
+        "mean": 1.797,
+        "median": 0.387,
+        "p95": 5.507,
+        "p99": 9.332,
+        "min": 0.377,
+        "max": 9.721,
+        "std": 2.105
+      },
+      "flow_fwd_ms": 0.671,
+      "flow_bwd_ms": 0.6,
+      "warp_ms": 0.526,
+      "upload_ms": 6.431,
+      "readback_ms": 5.871,
+      "e2e_throughput_fps": 80.33,
+      "kernel_throughput_fps": 556.48,
+      "quality": {
+        "psnr_db": 35.063,
+        "ssim": 0.995,
+        "temporal_flicker": 0.004
+      },
+      "gpu": {
+        "util_pct_max": 37.0,
+        "temp_c_max": 46.7,
+        "clock_mhz_max": 570.0,
+        "vram_used_mb_max": 552.0,
+        "vram_used_mb_start": 521.0,
+        "vram_delta_mb": 31.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 5.8
+      },
+      "timestamps": true,
+      "notes": "MEASURED on the wgpu compute pipeline: shared-memory SAD block matching (fwd+bwd) plus a single fused warp/detail kernel. e2e_latency_ms includes host pack, texture upload and readback; gpu_kernel_ms is the timestamped device window only."
+    }
+  ]
+}

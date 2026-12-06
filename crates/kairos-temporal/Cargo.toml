@@ -1,0 +1,13 @@
+[package]
+name = "kairos-temporal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "P2 Temporal Fabric: arbitrary-timestep synthesis, occlusion-aware warping, safety gate."
+
+[dependencies]
+kairos-core = { path = "../kairos-core" }
+kairos-motion = { path = "../kairos-motion" }
+rayon = { workspace = true }
+serde = { workspace = true }

@@ -1,0 +1,25 @@
+# Build artifacts
+/target/
+C:/kairos_v3_build/
+**/target/
+*.pdb
+*.exe
+*.dll
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local outputs
+benchmarks/*_quick.json
+*.log

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software or research artifact, please cite it as below."
+title: "KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs"
+version: "3.0.0"
+date-released: "2026-12-06"
+license: MIT
+type: software
+authors:
+  - family-names: "Al-Aroury"
+    given-names: "Shaker Ahmed Tawfiq"
+    affiliation: "Undergraduate Researcher, B.Sc. in Data Science and Artificial Intelligence, Amman Arab University (????? ???? ???????), Amman, Jordan"
+abstract: >-
+  KAIROS is an applied real-time systems and computer vision research preprint
+  and open-source Rust engine for low-latency frame synthesis on hybrid-laptop
+  GPU topologies. v3.0.0 integrates a wgpu/Vulkan compute synthesis path,
+  Single-Copy/CASO-aware presentation engineering, cross-vendor WGSL optical
+  flow, context-aware temporal synthesis, and predictive multi-signal governance,
+  with honest MEASURED / IMPLEMENTED / DESIGNED provenance.
+keywords:
+  - frame synthesis
+  - optical flow
+  - real-time rendering
+  - low latency
+  - wgpu
+  - Vulkan
+  - DXGI
+  - CASO
+  - Rust
+  - hybrid laptop GPU
+repository-code: "https://github.com/<owner>/KAIROS"
+preferred-citation:
+  type: report
+  title: "KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs"
+  year: 2026
+  authors:
+    - family-names: "Al-Aroury"
+      given-names: "Shaker Ahmed Tawfiq"
+      affiliation: "Undergraduate Researcher, B.Sc. in Data Science and Artificial Intelligence, Amman Arab University (????? ???? ???????), Amman, Jordan"
+  notes: "Applied Computer Science Research Preprint / Open-Source Rust Engine (MIT License)"

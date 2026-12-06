@@ -1,0 +1,41 @@
+{
+  "active_mode_final": "competitive",
+  "dwell_policy_ms": {
+    "t_ramp_ms": 100,
+    "to_competitive": 500,
+    "to_quality": 2000
+  },
+  "governor_avg_flow_scale": 0.47,
+  "governor_bypass_rate": 0.98,
+  "governor_final_state": "BYPASS",
+  "mode": "auto",
+  "mode_switches": 1,
+  "overlay": false,
+  "provider": "ffx_wgsl_hierarchical",
+  "resolution": "1280x720",
+  "semantic_stress": true,
+  "snapshot": {
+    "dropped": 4,
+    "ema_ms": 0.47195780648883706,
+    "frames": 377,
+    "governor": "BYPASS|competitive",
+    "gpu_clock_mhz": 1492.0,
+    "gpu_temp_c": 47.59,
+    "gpu_util": 7.0,
+    "input_fps": 26.893234486833858,
+    "origin_duplicated": 360,
+    "origin_extrapolated": 4,
+    "origin_interpolated": 13,
+    "origin_native": 0,
+    "output_fps": 53.786468973667716,
+    "p95_ms": 0.0058,
+    "p99_ms": 48.053,
+    "queue_depth": 0,
+    "uptime_s": 7.0092093,
+    "vram_budget_mb": 2560.0,
+    "vram_used_mb": 537.0
+  },
+  "source": "synthetic",
+  "t_final": 1.5,
+  "target_hz": 120.0
+}

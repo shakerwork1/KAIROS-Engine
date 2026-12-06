@@ -1,0 +1,10 @@
+[package]
+name = "kairos-governor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "P4 Adaptive Quality Governor: closed-loop latency/VRAM controller with bypass safety gate."
+
+[dependencies]
+serde = { workspace = true }

@@ -1,0 +1,17 @@
+[package]
+name = "kairos-gpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "KAIROS v2 GPU compute plane: WGSL block-matching flow + fused warp/detail."
+
+[dependencies]
+kairos-core = { path = "../kairos-core" }
+anyhow = { workspace = true }
+serde = { workspace = true }
+wgpu = { workspace = true }
+pollster = { workspace = true }
+
+[dev-dependencies]
+kairos-intake = { path = "../kairos-intake" }

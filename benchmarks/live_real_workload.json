@@ -1,0 +1,30 @@
+{
+  "governor_avg_flow_scale": 0.5,
+  "governor_bypass_rate": 0.96,
+  "governor_final_state": "BYPASS",
+  "mode": "quality",
+  "resolution": "1280x720",
+  "snapshot": {
+    "dropped": 1,
+    "ema_ms": 0.44213390096315996,
+    "frames": 269,
+    "governor": "BYPASS",
+    "gpu_clock_mhz": 652.0,
+    "gpu_temp_c": 42.12,
+    "gpu_util": 28.0,
+    "input_fps": 26.886808793869555,
+    "origin_duplicated": 256,
+    "origin_extrapolated": 0,
+    "origin_interpolated": 13,
+    "origin_native": 0,
+    "output_fps": 53.77361758773911,
+    "p95_ms": 26.8663,
+    "p99_ms": 53.4585,
+    "queue_depth": 0,
+    "uptime_s": 5.002460699999999,
+    "vram_budget_mb": 2560.0,
+    "vram_used_mb": 486.0
+  },
+  "source": "synthetic",
+  "target_hz": 120.0
+}

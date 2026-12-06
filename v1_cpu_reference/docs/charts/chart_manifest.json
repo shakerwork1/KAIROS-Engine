@@ -1,0 +1,18 @@
+{
+  "generated_from": "benchmarks/results.json",
+  "timestamp_utc": "2026-12-05T13:15:13Z",
+  "provenance": {
+    "01_latency_budget.png": "MEASURED",
+    "02_reconstruction_quality.png": "MEASURED",
+    "03_phase_breakdown.png": "MEASURED (profiled 60-frame pass)",
+    "04_throughput.png": "MEASURED",
+    "05_gpu_projection.png": "DESIGNED MODEL"
+  },
+  "files": [
+    "01_latency_budget.png",
+    "02_reconstruction_quality.png",
+    "03_phase_breakdown.png",
+    "04_throughput.png",
+    "05_gpu_projection.png"
+  ]
+}

@@ -1,0 +1,11 @@
+[package]
+name = "kairos-detail"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "P3 Detail Fabric: saliency- and motion-adaptive spatial refinement (VRS-style)."
+
+[dependencies]
+kairos-core = { path = "../kairos-core" }
+rayon = { workspace = true }

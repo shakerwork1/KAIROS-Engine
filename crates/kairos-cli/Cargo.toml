@@ -1,0 +1,28 @@
+[package]
+name = "kairos-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "KAIROS command line interface: info, bench, live telemetry, GPU probe."
+
+[[bin]]
+name = "kairos"
+path = "src/main.rs"
+
+[dependencies]
+kairos-core = { path = "../kairos-core" }
+kairos-intake = { path = "../kairos-intake" }
+kairos-motion = { path = "../kairos-motion" }
+kairos-temporal = { path = "../kairos-temporal" }
+kairos-detail = { path = "../kairos-detail" }
+kairos-governor = { path = "../kairos-governor" }
+kairos-present = { path = "../kairos-present" }
+kairos-gpu = { path = "../kairos-gpu" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+crossterm = { workspace = true }
+rayon = { workspace = true }
+wgpu = "22"

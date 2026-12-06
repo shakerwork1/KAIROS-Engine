@@ -1,0 +1,18 @@
+{
+  "version": "v3.0.0",
+  "author": "Shaker Ahmed Tawfiq Al-Aroury (???? ???? ????? ????????)",
+  "sources": [
+    "benchmarks/results.json",
+    "benchmarks/results_v2_gpu.json",
+    "benchmarks/results_v3_gpu_quick.json",
+    "benchmarks/live_v3_semantic_stress.json"
+  ],
+  "files": [
+    "01_latency_budget.png",
+    "02_reconstruction_quality.png",
+    "03_phase_breakdown.png",
+    "04_throughput.png",
+    "05_gpu_projection.png"
+  ],
+  "provenance": "MEASURED where chart labels indicate; no synthetic performance numbers."
+}

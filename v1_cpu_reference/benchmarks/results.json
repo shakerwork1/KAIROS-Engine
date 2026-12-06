@@ -1,0 +1,327 @@
+{
+  "project": "KAIROS",
+  "version": "1.0.0",
+  "timestamp_utc": "2026-12-05T13:15:13Z",
+  "tagline": "Motion Synthesis at the Speed of Perception",
+  "hardware": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "logical_cores": 16,
+    "ram_gb": 15.7,
+    "os": "Microsoft Windows 11 Pro x86_64 (windows)",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "total_mb": 6144.0,
+      "used_mb": 636.0,
+      "temp_c": 44.56,
+      "clock_mhz": 322.0,
+      "util_pct": 29.0,
+      "power_w": 4.64,
+      "power_limit_w": 0.0,
+      "driver": "621.24",
+      "cuda": "13.5"
+    }
+  },
+  "wgpu_adapters": [
+    {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "backend": "Vulkan",
+      "device_type": "DiscreteGpu",
+      "driver": "NVIDIA",
+      "driver_info": "621.24",
+      "vendor": 4318,
+      "max_compute_invocations": 1024,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 4602573266053236711
+    },
+    {
+      "name": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+      "backend": "Vulkan",
+      "device_type": "IntegratedGpu",
+      "driver": "Intel Corporation",
+      "driver_info": "101.6733",
+      "vendor": 32902,
+      "max_compute_invocations": 1024,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 1141838423100753919
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "backend": "Dx12",
+      "device_type": "DiscreteGpu",
+      "driver": "32.0.16.2124",
+      "driver_info": "",
+      "vendor": 4318,
+      "max_compute_invocations": 768,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 3481431490671150951
+    },
+    {
+      "name": "Intel(R) UHD Graphics",
+      "backend": "Dx12",
+      "device_type": "IntegratedGpu",
+      "driver": "32.0.101.6733",
+      "driver_info": "",
+      "vendor": 32902,
+      "max_compute_invocations": 768,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 22666976850610023
+    },
+    {
+      "name": "Microsoft Basic Render Driver",
+      "backend": "Dx12",
+      "device_type": "Cpu",
+      "driver": "10.0.26100.9818",
+      "driver_info": "",
+      "vendor": 5140,
+      "max_compute_invocations": 768,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 3481431490671150951
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2",
+      "backend": "Gl",
+      "device_type": "Other",
+      "driver": "",
+      "driver_info": "4.6.0 NVIDIA 621.24",
+      "vendor": 4318,
+      "max_compute_invocations": 1024,
+      "max_compute_size_x": 1024,
+      "max_compute_size_y": 1024,
+      "features_bits": 31550451853821039
+    }
+  ],
+  "frames_per_run": 120,
+  "source_fps": 60.0,
+  "runs": [
+    {
+      "resolution": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "mode": "competitive",
+      "synthesis": "extrapolate",
+      "multiplier": 2,
+      "frames": 120,
+      "latency_ms": {
+        "mean": 22.927,
+        "median": 20.116,
+        "p95": 33.427,
+        "p99": 37.628,
+        "min": 18.331,
+        "max": 40.388,
+        "std": 5.266
+      },
+      "throughput_input_fps": 43.62,
+      "effective_output_fps": 87.23,
+      "source_fps": 60.0,
+      "quality": {
+        "psnr_db": 27.91,
+        "ssim": 0.977,
+        "tof": 0.744,
+        "temporal_flicker": 0.005,
+        "fallback_rate": 0.0
+      },
+      "governor": {
+        "avg_flow_scale": 0.325,
+        "bypass_rate": 1.0,
+        "final_state": "BYPASS",
+        "budget_ms": 4.2
+      },
+      "gpu": {
+        "util_pct_max": 18.0,
+        "temp_c_max": 45.6,
+        "clock_mhz_max": 1492.0,
+        "vram_used_mb_max": 638.0,
+        "vram_used_mb_start": 638.0,
+        "vram_delta_mb": 0.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 5.4
+      },
+      "notes": "CPU-reference synthesis measured end-to-end; GPU compute kernels are DESIGNED and adapter-probed."
+    },
+    {
+      "resolution": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "mode": "quality",
+      "synthesis": "interpolate",
+      "multiplier": 2,
+      "frames": 120,
+      "latency_ms": {
+        "mean": 27.176,
+        "median": 24.534,
+        "p95": 39.979,
+        "p99": 43.51,
+        "min": 22.045,
+        "max": 43.91,
+        "std": 5.232
+      },
+      "throughput_input_fps": 36.8,
+      "effective_output_fps": 73.59,
+      "source_fps": 60.0,
+      "quality": {
+        "psnr_db": 27.591,
+        "ssim": 0.977,
+        "tof": 0.605,
+        "temporal_flicker": 0.005,
+        "fallback_rate": 0.0
+      },
+      "governor": {
+        "avg_flow_scale": 0.438,
+        "bypass_rate": 1.0,
+        "final_state": "BYPASS",
+        "budget_ms": 8.3
+      },
+      "gpu": {
+        "util_pct_max": 24.0,
+        "temp_c_max": 45.8,
+        "clock_mhz_max": 210.0,
+        "vram_used_mb_max": 603.0,
+        "vram_used_mb_start": 603.0,
+        "vram_delta_mb": 0.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 4.6
+      },
+      "notes": "CPU-reference synthesis measured end-to-end; GPU compute kernels are DESIGNED and adapter-probed."
+    },
+    {
+      "resolution": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "mode": "competitive",
+      "synthesis": "extrapolate",
+      "multiplier": 2,
+      "frames": 120,
+      "latency_ms": {
+        "mean": 44.481,
+        "median": 40.807,
+        "p95": 61.472,
+        "p99": 67.611,
+        "min": 39.044,
+        "max": 74.881,
+        "std": 7.664
+      },
+      "throughput_input_fps": 22.48,
+      "effective_output_fps": 44.96,
+      "source_fps": 60.0,
+      "quality": {
+        "psnr_db": 27.345,
+        "ssim": 0.979,
+        "tof": 0.742,
+        "temporal_flicker": 0.005,
+        "fallback_rate": 0.0
+      },
+      "governor": {
+        "avg_flow_scale": 0.325,
+        "bypass_rate": 1.0,
+        "final_state": "BYPASS",
+        "budget_ms": 4.2
+      },
+      "gpu": {
+        "util_pct_max": 27.0,
+        "temp_c_max": 47.1,
+        "clock_mhz_max": 210.0,
+        "vram_used_mb_max": 603.0,
+        "vram_used_mb_start": 603.0,
+        "vram_delta_mb": 0.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 4.6
+      },
+      "notes": "CPU-reference synthesis measured end-to-end; GPU compute kernels are DESIGNED and adapter-probed."
+    },
+    {
+      "resolution": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "mode": "quality",
+      "synthesis": "interpolate",
+      "multiplier": 2,
+      "frames": 120,
+      "latency_ms": {
+        "mean": 55.138,
+        "median": 50.944,
+        "p95": 72.232,
+        "p99": 79.196,
+        "min": 46.825,
+        "max": 80.361,
+        "std": 8.72
+      },
+      "throughput_input_fps": 18.14,
+      "effective_output_fps": 36.27,
+      "source_fps": 60.0,
+      "quality": {
+        "psnr_db": 27.365,
+        "ssim": 0.979,
+        "tof": 0.602,
+        "temporal_flicker": 0.005,
+        "fallback_rate": 0.0
+      },
+      "governor": {
+        "avg_flow_scale": 0.438,
+        "bypass_rate": 1.0,
+        "final_state": "BYPASS",
+        "budget_ms": 8.3
+      },
+      "gpu": {
+        "util_pct_max": 26.0,
+        "temp_c_max": 48.5,
+        "clock_mhz_max": 210.0,
+        "vram_used_mb_max": 603.0,
+        "vram_used_mb_start": 603.0,
+        "vram_delta_mb": 0.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 4.6
+      },
+      "notes": "CPU-reference synthesis measured end-to-end; GPU compute kernels are DESIGNED and adapter-probed."
+    },
+    {
+      "resolution": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "mode": "offline",
+      "synthesis": "interpolate",
+      "multiplier": 2,
+      "frames": 120,
+      "latency_ms": {
+        "mean": 27.322,
+        "median": 24.012,
+        "p95": 39.439,
+        "p99": 44.708,
+        "min": 22.155,
+        "max": 46.194,
+        "std": 5.818
+      },
+      "throughput_input_fps": 36.6,
+      "effective_output_fps": 73.2,
+      "source_fps": 60.0,
+      "quality": {
+        "psnr_db": 27.57,
+        "ssim": 0.977,
+        "tof": 0.605,
+        "temporal_flicker": 0.005,
+        "fallback_rate": 0.0
+      },
+      "governor": {
+        "avg_flow_scale": 0.265,
+        "bypass_rate": 0.942,
+        "final_state": "BYPASS",
+        "budget_ms": 33.3
+      },
+      "gpu": {
+        "util_pct_max": 27.0,
+        "temp_c_max": 48.7,
+        "clock_mhz_max": 210.0,
+        "vram_used_mb_max": 603.0,
+        "vram_used_mb_start": 603.0,
+        "vram_delta_mb": 0.0,
+        "vram_budget_mb": 2560.0,
+        "power_w_max": 4.6
+      },
+      "notes": "CPU-reference synthesis measured end-to-end; GPU compute kernels are DESIGNED and adapter-probed."
+    }
+  ]
+}
