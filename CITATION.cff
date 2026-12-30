@@ -2,32 +2,43 @@ cff-version: 1.2.0
 message: "If you use this software or research artifact, please cite it as below."
 title: "KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs"
 version: "3.0.0"
-date-released: "2026-12-06"
+date-released: "2026-12-28"
 license: MIT
 type: software
 authors:
   - family-names: "Al-Aroury"
     given-names: "Shaker Ahmed Tawfiq"
-    affiliation: "Undergraduate Researcher, B.Sc. in Data Science and Artificial Intelligence, Amman Arab University (????? ???? ???????), Amman, Jordan"
+    affiliation: "Undergraduate Researcher, B.Sc. in Data Science and Artificial Intelligence, Amman Arab University (جامعة عمان العربية), Amman, Jordan"
 abstract: >-
-  KAIROS is an applied real-time systems and computer vision research preprint
+  KAIROS is an applied real-time systems and computer vision research artifact
   and open-source Rust engine for low-latency frame synthesis on hybrid-laptop
-  GPU topologies. v3.0.0 integrates a wgpu/Vulkan compute synthesis path,
-  Single-Copy/CASO-aware presentation engineering, cross-vendor WGSL optical
-  flow, context-aware temporal synthesis, and predictive multi-signal governance,
-  with honest MEASURED / IMPLEMENTED / DESIGNED provenance.
+  GPU topologies. v3.0.0 measures a wgpu/Vulkan compute synthesis pipeline
+  (GPU-timestamped kernel means 0.645-2.157 ms; 1.21x-4.99x faster than v2 at
+  identical PSNR/SSIM), a predictive multi-signal deadline governor with
+  semantic auto switching and dwell/ramp guards, a live control loop exercised
+  on the CPU reference path, and a KAIROS_SIDECAR_V1 engine-integration
+  protocol, under an explicit MEASURED / IMPLEMENTED / DESIGNED provenance
+  discipline. Zero-copy DXGI capture, CASO presentation and HUD overlay are
+  designed and not yet integrated.
 keywords:
   - frame synthesis
+  - video frame interpolation
   - optical flow
   - real-time rendering
   - low latency
+  - deadline governor
   - wgpu
   - Vulkan
-  - DXGI
-  - CASO
   - Rust
   - hybrid laptop GPU
-repository-code: "https://github.com/<owner>/KAIROS"
+  - research software
+repository-code: "https://github.com/shakerwork1/KAIROS-Engine"
+url: "https://shakerwork1.github.io/KAIROS-Engine/"
+homepage: "https://shakerwork1.github.io/KAIROS-Engine/"
+identifiers:
+  - type: url
+    value: "https://github.com/shakerwork1/KAIROS-Engine/releases/tag/v3.0.0"
+    description: "GitHub Release v3.0.0"
 preferred-citation:
   type: report
   title: "KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs"
@@ -35,5 +46,22 @@ preferred-citation:
   authors:
     - family-names: "Al-Aroury"
       given-names: "Shaker Ahmed Tawfiq"
-      affiliation: "Undergraduate Researcher, B.Sc. in Data Science and Artificial Intelligence, Amman Arab University (????? ???? ???????), Amman, Jordan"
+      affiliation: "Undergraduate Researcher, B.Sc. in Data Science and Artificial Intelligence, Amman Arab University (جامعة عمان العربية), Amman, Jordan"
+  url: "https://github.com/shakerwork1/KAIROS-Engine"
+  license: MIT
   notes: "Applied Computer Science Research Preprint / Open-Source Rust Engine (MIT License)"
+references:
+  - type: software
+    title: "KAIROS v3.0.0 Research Dossier"
+    year: 2026
+    authors:
+      - family-names: "Al-Aroury"
+        given-names: "Shaker Ahmed Tawfiq"
+    url: "https://github.com/shakerwork1/KAIROS-Engine/blob/main/docs/KAIROS-Research-Dossier.pdf"
+  - type: software
+    title: "KAIROS Research Register — verified bibliography (35 entries)"
+    year: 2026
+    authors:
+      - family-names: "Al-Aroury"
+        given-names: "Shaker Ahmed Tawfiq"
+    url: "https://github.com/shakerwork1/KAIROS-Engine/blob/main/docs/RESEARCH_PAPERS.md"

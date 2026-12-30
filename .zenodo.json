@@ -1,0 +1,50 @@
+{
+  "title": "KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs (v3.0.0)",
+  "upload_type": "software",
+  "publication_date": "2026-12-28",
+  "version": "3.0.0",
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Al-Aroury, Shaker Ahmed Tawfiq",
+      "affiliation": "Amman Arab University, Amman, Jordan"
+    }
+  ],
+  "description": "<p><strong>KAIROS</strong> is a Ring-3, user-mode Rust research engine for real-time frame synthesis and low-latency presentation on hybrid-laptop GPU topologies. Version 3.0.0 is an auditable measurement substrate built around a wgpu/Vulkan compute pipeline, a predictive multi-signal deadline governor, and a strict MEASURED / IMPLEMENTED / DESIGNED provenance discipline.</p><p><strong>Measured highlights (120 frames per case, RTX 3050 6GB Laptop GPU, Vulkan, GPU timestamps on, 2026-12-07):</strong></p><ul><li>GPU kernel means 0.645&ndash;2.157 ms across 720p/1080p Competitive/Quality/Offline; 1.21&times;&ndash;4.99&times; faster than v2 at identical PSNR/SSIM (33.01&ndash;35.06 dB, SSIM 0.993&ndash;0.995).</li><li>End-to-end means 11.03&ndash;24.94 ms; host upload/readback dominates and is the explicit next target (zero-copy DXGI).</li><li>v1 CPU reference baseline 22.93&ndash;55.14 ms for the same five cases.</li><li>Live telemetry (CPU reference path, system VRAM ~3.7 GB exceeds the 2560 MB ceiling) and deterministic semantic-stress validation of the governor are published with honest interpretation.</li></ul><p><strong>Included artifacts:</strong> ten-crate Rust workspace and packaged Windows x64 CLI; five tracked benchmark JSON runs; 13-page research dossier (PDF/DOCX); 13-slide presentation (PDF/PPTX); bilingual Arabic/English research register of 35 verified works; original Arabic source dossier PDF; five figures; and the bilingual research website.</p><p><strong>Not in this build (designed):</strong> zero-copy DXGI capture, CASO/Flip-Discard presentation, transparent HUD overlay, dedicated FFX WGSL / tiled-FP16 GPU provider dispatch, NVIDIA Optical Flow SDK / NVML bindings, real WM_INPUT hooks, OS shared-memory sidecar mapping. PSNR/SSIM are measured on analytic synthetic scenes only.</p><p><strong>Engine source and binary are unchanged</strong> in the 2026-12-28 documentation/publication release; only docs, website, evidence and document tooling were added or updated.</p>",
+  "notes": "Author: Shaker Ahmed Tawfiq Al-Aroury (شاكر أحمد توفيق العاروري), Undergraduate Researcher, B.Sc. in Data Science and Artificial Intelligence, Amman Arab University, Amman, Jordan. Affiliation: جامعة عمان العربية. Repository: https://github.com/shakerwork1/KAIROS-Engine. Website: https://shakerwork1.github.io/KAIROS-Engine/.",
+  "keywords": [
+    "frame synthesis",
+    "video frame interpolation",
+    "optical flow",
+    "real-time rendering",
+    "low latency",
+    "deadline governor",
+    "wgpu",
+    "Vulkan",
+    "Rust",
+    "hybrid laptop GPU",
+    "research software",
+    "KAIROS"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/shakerwork1/KAIROS-Engine",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/shakerwork1/KAIROS-Engine/releases/tag/v3.0.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://shakerwork1.github.io/KAIROS-Engine/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "communities": [],
+  "grants": []
+}

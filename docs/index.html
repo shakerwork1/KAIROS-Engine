@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كايروس KAIROS v3.0.0 — توليف الإطارات في الزمن الفعلي | الموقع البحثي</title>
+  <meta name="description" content="كايروس v3.0.0: محرّك بحثي مفتوح المصدر بلغة Rust لتوليف الإطارات والعرض منخفض الكمون على الحواسيب المحمولة الهجينة. نتائج GPU مقاسة، حاكم مواعيد تنبؤي، سجل أدلة صادق، و35 عملًا بحثيًا مُتحقَّقًا.">
+  <meta name="author" content="Shaker Ahmed Tawfiq Al-Aroury — شاكر أحمد توفيق العاروري">
+  <meta name="theme-color" content="#F4EFE6">
+  <script>
+    /* Apply a saved or requested English preference before first paint (Arabic is the default). */
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search).get("lang");
+        var s = (q === "ar" || q === "en") ? q : window.localStorage.getItem("kairos-lang");
+        if (s === "en") {
+          document.documentElement.setAttribute("data-lang", "en");
+          document.documentElement.setAttribute("lang", "en");
+          document.documentElement.setAttribute("dir", "ltr");
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <link rel="canonical" href="https://shakerwork1.github.io/KAIROS-Engine/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ar" href="https://shakerwork1.github.io/KAIROS-Engine/">
+  <link rel="alternate" hreflang="en" href="https://shakerwork1.github.io/KAIROS-Engine/?lang=en">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KAIROS v3.0.0 — Research Site">
+  <meta property="og:url" content="https://shakerwork1.github.io/KAIROS-Engine/">
+  <meta property="og:title" content="كايروس KAIROS v3.0.0 — توليف الإطارات في الزمن الفعلي | الموقع البحثي">
+  <meta property="og:description" content="محرّك بحثي مفتوح المصدر بلغة Rust لتوليف الإطارات والعرض منخفض الكمون على الحواسيب المحمولة الهجينة — نتائج GPU مقاسة وسجل أدلة صادق.">
+  <meta property="og:image" content="https://shakerwork1.github.io/KAIROS-Engine/charts/01_latency_budget.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KAIROS v3.0.0 — Research Site">
+  <meta name="twitter:description" content="Real-time frame synthesis and low-latency presentation for hybrid-laptop GPUs. Measured benchmarks, predictive governor, verified papers.">
+  <meta name="twitter:image" content="https://shakerwork1.github.io/KAIROS-Engine/charts/01_latency_budget.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "KAIROS",
+    "alternateName": "كايروس",
+    "version": "3.0.0",
+    "description": "Open-source Rust research engine for real-time frame synthesis and low-latency presentation on hybrid-laptop GPUs, with measured wgpu/Vulkan compute, a predictive deadline governor, and a strict provenance discipline.",
+    "license": "https://spdx.org/licenses/MIT.html",
+    "codeRepository": "https://github.com/shakerwork1/KAIROS-Engine",
+    "url": "https://shakerwork1.github.io/KAIROS-Engine/",
+    "datePublished": "2026-12-28",
+    "programmingLanguage": "Rust",
+    "operatingSystem": "Windows 10/11 x64",
+    "author": {
+      "@type": "Person",
+      "name": "Shaker Ahmed Tawfiq Al-Aroury",
+      "alternateName": "شاكر أحمد توفيق العاروري",
+      "affiliation": { "@type": "Organization", "name": "Amman Arab University" }
+    },
+    "citation": "Al-Aroury, S. A. T. (2026). KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs (Version 3.0.0) [Computer software]. Amman Arab University. https://github.com/shakerwork1/KAIROS-Engine"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="t-ar">تجاوز إلى المحتوى</span><span class="t-en">Skip to content</span></a>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="brand" href="#top" aria-label="KAIROS — الصفحة الرئيسية">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">KAIROS</span>
+        <span class="brand__ar">كايروس</span>
+        <span class="brand__ver">v3.0.0</span>
+      </a>
+      <nav class="nav" aria-label="أقسام الموقع">
+        <a href="#benchmarks"><span class="t-ar">النتائج</span><span class="t-en">Results</span></a>
+        <a href="#governor"><span class="t-ar">الحاكم</span><span class="t-en">Governor</span></a>
+        <a href="#architecture"><span class="t-ar">البنية</span><span class="t-en">Architecture</span></a>
+        <a href="#papers"><span class="t-ar">الأبحاث</span><span class="t-en">Papers</span></a>
+        <a href="#artifacts"><span class="t-ar">الملفات</span><span class="t-en">Artifacts</span></a>
+        <a href="#quickstart"><span class="t-ar">البدء</span><span class="t-en">Quick start</span></a>
+        <a href="#citation"><span class="t-ar">الاقتباس</span><span class="t-en">Citation</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="اللغة / Language">
+        <button type="button" data-lang-btn="ar" aria-pressed="true" data-label-ar="العربية" data-label-en="Switch to Arabic" title="العربية">العربية</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false" data-label-ar="Switch to English" data-label-en="English" title="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <a id="top"></a>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="kicker"><span class="t-ar">إصدار بحثي · <span class="ltr">KAIROS ENGINE v3.0.0</span></span><span class="t-en">Research release · KAIROS ENGINE v3.0.0</span></p>
+        <h1 id="hero-title">
+          <span class="t-ar">توليف الإطارات<br>بسرعة <span class="hl">الإدراك</span></span>
+          <span class="t-en">Motion synthesis<br>at the speed of <span class="hl">perception</span></span>
+        </h1>
+        <p class="hero__pair">
+          <span class="t-ar">محرّك توليف إطارات وعرض منخفض الكمون للحواسيب المحمولة الهجينة — مكتوب بلغة <span class="ltr">Rust</span>، يعمل بالكامل في <span class="ltr">Ring 3</span>.</span>
+          <span class="t-en">Real-time frame synthesis and low-latency presentation for hybrid-laptop GPUs — written in Rust, running entirely in Ring 3.</span>
+        </p>
+        <p class="hero__lede">
+          <span class="t-ar">محرّك بحثي مفتوح المصدر يحيط الاستيفاء والاستقراء الزمني بنظام مواعيد صارم: ميزانية كمون لكل وضع، وحاكم تنبؤي متعدد الإشارات، وسجل أدلة صادق يفصل بين ما قيس وما نُفّذ وما لا يزال مصمَّمًا.</span>
+          <span class="t-en">An open-source research engine that wraps temporal interpolation and extrapolation in a hard deadline regime: per-mode latency budgets, a predictive multi-signal governor, and an honest provenance ledger separating what was measured, what is implemented, and what is only designed.</span>
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://github.com/shakerwork1/KAIROS-Engine/releases/tag/v3.0.0"><span class="t-ar">تنزيل الإصدار v3.0.0</span><span class="t-en">Download v3.0.0</span></a>
+          <a class="btn btn--ghost" href="https://github.com/shakerwork1/KAIROS-Engine"><span class="t-ar">المستودع على GitHub</span><span class="t-en">GitHub repository</span></a>
+          <a class="btn btn--link" href="KAIROS-Research-Dossier.pdf"><span class="t-ar">اقرأ الملف البحثي (PDF)</span><span class="t-en">Read the research dossier (PDF)</span></a>
+        </div>
+        <div class="provenance-key" aria-label="مفتاح سجل الأدلة">
+          <div class="pk">
+            <span class="chip chip--measured">MEASURED</span>
+            <p><span class="t-ar">ناتج عن هذا البناء على هذا الجهاز، وقابل للتتبّع إلى ملف JSON في <span class="ltr">benchmarks/</span>.</span><span class="t-en">Produced by this build on this machine, traceable to a JSON artifact in benchmarks/.</span></p>
+          </div>
+          <div class="pk">
+            <span class="chip chip--implemented">IMPLEMENTED</span>
+            <p><span class="t-ar">مسار برمجي حقيقي موجود ويعمل.</span><span class="t-en">A real code path exists and runs.</span></p>
+          </div>
+          <div class="pk">
+            <span class="chip chip--designed">DESIGNED</span>
+            <p><span class="t-ar">موصَّف في المعمارية، غير مدمج ولا مقيس في هذا الإصدار.</span><span class="t-en">Specified in the architecture, not integrated or measured in this build.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat">
+          <span class="chip chip--measured">MEASURED</span>
+          <div class="stat__num"><span class="ltr">0.645 <small>ms</small></span></div>
+          <p class="stat__cap"><span class="t-ar">أدنى متوسط زمن نواة GPU — <span class="ltr">720p</span> تنافسي</span><span class="t-en">Lowest GPU kernel mean — 720p Competitive</span></p>
+        </div>
+        <div class="stat">
+          <span class="chip chip--measured">MEASURED</span>
+          <div class="stat__num"><span class="ltr">4.99<small>×</small></span></div>
+          <p class="stat__cap"><span class="t-ar">أقصى تسريع للنواة مقابل <span class="ltr">v2</span> عند نفس <span class="ltr">PSNR/SSIM</span></span><span class="t-en">Peak kernel speed-up over v2 at identical PSNR/SSIM</span></p>
+        </div>
+        <div class="stat">
+          <span class="chip chip--measured">MEASURED</span>
+          <div class="stat__num"><span class="ltr">35.06 <small>dB</small></span></div>
+          <p class="stat__cap"><span class="t-ar">أعلى <span class="ltr">PSNR</span> مقابل الحقيقة التحليلية — <span class="ltr">720p</span> جودة</span><span class="t-en">Highest PSNR against analytic ground truth — 720p Quality</span></p>
+        </div>
+        <div class="stat">
+          <span class="chip chip--measured">MEASURED</span>
+          <div class="stat__num"><span class="ltr">0.995</span></div>
+          <p class="stat__cap"><span class="t-ar">أعلى <span class="ltr">SSIM</span> — <span class="ltr">720p</span> جودة ودون اتصال</span><span class="t-en">Highest SSIM — 720p Quality and Offline</span></p>
+        </div>
+      </div>
+      <div class="stat-foot">
+        <span class="t-ar">العتاد: <span class="ltr">RTX 3050 6GB Laptop GPU · Vulkan · 120 frames/run · 2026-12-07</span> <span class="dot">■</span> زمن النواة يستثني الرفع/الاسترجاع؛ <span class="ltr">E2E = 11.03–24.94 ms</span></span>
+        <span class="t-en"><span class="ltr">RTX 3050 6GB Laptop GPU · Vulkan · 120 frames/run · 2026-12-07</span> <span class="dot">■</span> Kernel time excludes upload/readback; E2E = 11.03–24.94 ms</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         01 — MEASUREMENTS
+         ============================================================ -->
+    <section class="section" id="benchmarks" aria-labelledby="h-benchmarks">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">01 —</span>
+          <h2 id="h-benchmarks"><span class="t-ar">القياسات</span><span class="t-en">Measurements</span></h2>
+          <div class="rule-tab"></div>
+          <p class="section-lede">
+            <span class="t-ar">الجيل الثالث <span class="ltr">v3.0.0</span> على بطاقة <span class="ltr">NVIDIA GeForce RTX 3050 6GB Laptop GPU</span> بbackend فولكان وطوابع زمنية GPU مفعّلة؛ 120 إطارًا لكل حالة. كل رقم أدناه مقروء من <span class="ltr">benchmarks/results_v3_gpu.json</span> (2026-12-07T13:33:24Z) ويمكن إعادة توليده بأمر واحد.</span>
+            <span class="t-en">Generation three, v3.0.0, on an NVIDIA GeForce RTX 3050 6GB Laptop GPU with the Vulkan backend and GPU timestamps enabled; 120 frames per case. Every number below is read from benchmarks/results_v3_gpu.json (2026-12-07T13:33:24Z) and can be regenerated with one command.</span>
+          </p>
+          <p class="table-note"><span class="mono ltr">i5-13450HX · 16 threads · 15.7 GB RAM · RTX 3050 6GB Laptop GPU · Vulkan · driver 621.24 · Windows 11 Pro x86_64</span></p>
+        </div>
+
+        <h3 class="subhead"><span class="idx">1.1</span> <span class="t-ar">مصفوفة v3.0.0 الكاملة</span><span class="t-en">Full v3.0.0 matrix</span></h3>
+        <div class="table-wrap">
+          <div class="t-ar">
+            <table>
+              <caption>الجدول 1 — نتائج v3.0.0 المختومة زمنيًا (متوسطات لكل حالة، 120 إطارًا)</caption>
+              <thead>
+                <tr>
+                  <th>الحالة</th>
+                  <th class="num">زمن النواة (متوسط)</th>
+                  <th class="num">زمن النواة p95</th>
+                  <th class="num">الزمن الكلي E2E (متوسط)</th>
+                  <th class="num">الزمن الكلي p95</th>
+                  <th class="num">PSNR</th>
+                  <th class="num">SSIM</th>
+                  <th class="num">إطارات الخرج النظرية 2×</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="case-name">720p تنافسي</span><span class="case-sub">extrapolate · t = 1.5 · budget 4.2 ms</span></td><td class="num td-strong">0.645 ms</td><td class="num">1.93 ms</td><td class="num">11.03 ms</td><td class="num">14.94 ms</td><td class="num">34.38 dB</td><td class="num">0.994</td><td class="num">181.3</td></tr>
+                <tr><td><span class="case-name">720p جودة</span><span class="case-sub">interpolate · t = 0.5 · budget 8.3 ms</span></td><td class="num td-strong">1.209 ms</td><td class="num">2.57 ms</td><td class="num">12.09 ms</td><td class="num">17.23 ms</td><td class="num">35.06 dB</td><td class="num">0.995</td><td class="num">165.4</td></tr>
+                <tr><td><span class="case-name">1080p تنافسي</span><span class="case-sub">extrapolate · t = 1.5 · budget 4.2 ms</span></td><td class="num td-strong">1.132 ms</td><td class="num">2.62 ms</td><td class="num">23.72 ms</td><td class="num">28.93 ms</td><td class="num">33.01 dB</td><td class="num">0.993</td><td class="num">84.3</td></tr>
+                <tr><td><span class="case-name">1080p جودة</span><span class="case-sub">interpolate · t = 0.5 · budget 8.3 ms</span></td><td class="num td-strong">2.157 ms</td><td class="num">3.83 ms</td><td class="num">24.94 ms</td><td class="num">31.26 ms</td><td class="num">33.53 dB</td><td class="num">0.994</td><td class="num">80.2</td></tr>
+                <tr><td><span class="case-name">720p دون اتصال</span><span class="case-sub">interpolate · t = 0.5 · budget 33.3 ms</span></td><td class="num td-strong">1.485 ms</td><td class="num">3.25 ms</td><td class="num">12.23 ms</td><td class="num">16.89 ms</td><td class="num">35.06 dB</td><td class="num">0.995</td><td class="num">163.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t-en">
+            <table>
+              <caption>Table 1 — timestamped v3.0.0 results (per-case means, 120 frames)</caption>
+              <thead>
+                <tr>
+                  <th>Case</th>
+                  <th class="num">Kernel mean</th>
+                  <th class="num">Kernel p95</th>
+                  <th class="num">E2E mean</th>
+                  <th class="num">E2E p95</th>
+                  <th class="num">PSNR</th>
+                  <th class="num">SSIM</th>
+                  <th class="num">Derived 2× out FPS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="case-name">720p Competitive</span><span class="case-sub">extrapolate · t = 1.5 · budget 4.2 ms</span></td><td class="num td-strong">0.645 ms</td><td class="num">1.93 ms</td><td class="num">11.03 ms</td><td class="num">14.94 ms</td><td class="num">34.38 dB</td><td class="num">0.994</td><td class="num">181.3</td></tr>
+                <tr><td><span class="case-name">720p Quality</span><span class="case-sub">interpolate · t = 0.5 · budget 8.3 ms</span></td><td class="num td-strong">1.209 ms</td><td class="num">2.57 ms</td><td class="num">12.09 ms</td><td class="num">17.23 ms</td><td class="num">35.06 dB</td><td class="num">0.995</td><td class="num">165.4</td></tr>
+                <tr><td><span class="case-name">1080p Competitive</span><span class="case-sub">extrapolate · t = 1.5 · budget 4.2 ms</span></td><td class="num td-strong">1.132 ms</td><td class="num">2.62 ms</td><td class="num">23.72 ms</td><td class="num">28.93 ms</td><td class="num">33.01 dB</td><td class="num">0.993</td><td class="num">84.3</td></tr>
+                <tr><td><span class="case-name">1080p Quality</span><span class="case-sub">interpolate · t = 0.5 · budget 8.3 ms</span></td><td class="num td-strong">2.157 ms</td><td class="num">3.83 ms</td><td class="num">24.94 ms</td><td class="num">31.26 ms</td><td class="num">33.53 dB</td><td class="num">0.994</td><td class="num">80.2</td></tr>
+                <tr><td><span class="case-name">720p Offline</span><span class="case-sub">interpolate · t = 0.5 · budget 33.3 ms</span></td><td class="num td-strong">1.485 ms</td><td class="num">3.25 ms</td><td class="num">12.23 ms</td><td class="num">16.89 ms</td><td class="num">35.06 dB</td><td class="num">0.995</td><td class="num">163.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">
+          <span class="t-ar"><strong>كيف تقرأ الجدول:</strong> زمن النواة هو ثلاث عمليات <span class="ltr">compute</span> مُقاسة بطوابع GPU (تدفق أمامي، تدفق عكسي، ثم <span class="ltr">warp_main</span> مدموج). كل قيم النواة داخل ميزانية وضعها (4.2 / 8.3 / 33.3 ms). الزمن الكلي E2E يتجاوز الميزانية لأن المسار الحالي يرفع الإطارات إلى الجهاز ويستعيدها؛ «إطارات الخرج النظرية» = 2000 ÷ E2E وليست وعدًا بأداء داخل الألعاب.</span>
+          <span class="t-en"><strong>How to read this:</strong> kernel time is three GPU-timestamped compute dispatches (forward flow, backward flow, then the fused warp_main pass). Every kernel value sits inside its mode budget (4.2 / 8.3 / 33.3 ms). E2E exceeds the budget because the current path uploads frames to the device and reads them back; “derived 2× out FPS” = 2000 ÷ E2E and is not an in-game performance claim.</span>
+        </p>
+
+        <h3 class="subhead"><span class="idx">1.2</span> <span class="t-ar">تفكيك مراحل النواة والنقل (متوسطات، ms)</span><span class="t-en">Kernel stages and host transfer (means, ms)</span></h3>
+        <div class="table-wrap">
+          <div class="t-ar">
+            <table>
+              <caption>الجدول 2 — متوسطات المراحل لكل حالة (ms)</caption>
+              <thead>
+                <tr><th>الحالة</th><th class="num">تدفق أمامي</th><th class="num">تدفق عكسي</th><th class="num">warp + تفاصيل مدموج</th><th class="num">رفع Upload</th><th class="num">استرجاع Readback</th><th class="num">متوسط النواة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="case-name">720p تنافسي</span></td><td class="num">0.145</td><td class="num">0.161</td><td class="num">0.338</td><td class="num">6.95</td><td class="num">3.89</td><td class="num td-strong">0.645</td></tr>
+                <tr><td><span class="case-name">720p جودة</span></td><td class="num">0.499</td><td class="num">0.409</td><td class="num">0.301</td><td class="num">7.17</td><td class="num">4.71</td><td class="num td-strong">1.209</td></tr>
+                <tr><td><span class="case-name">1080p تنافسي</span></td><td class="num">0.199</td><td class="num">0.280</td><td class="num">0.653</td><td class="num">15.90</td><td class="num">7.62</td><td class="num td-strong">1.132</td></tr>
+                <tr><td><span class="case-name">1080p جودة</span></td><td class="num">0.650</td><td class="num">0.860</td><td class="num">0.647</td><td class="num">15.86</td><td class="num">8.88</td><td class="num td-strong">2.157</td></tr>
+                <tr><td><span class="case-name">720p دون اتصال</span></td><td class="num">0.551</td><td class="num">0.617</td><td class="num">0.316</td><td class="num">7.06</td><td class="num">5.00</td><td class="num td-strong">1.485</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t-en">
+            <table>
+              <caption>Table 2 — per-case stage means (ms)</caption>
+              <thead>
+                <tr><th>Case</th><th class="num">Flow forward</th><th class="num">Flow backward</th><th class="num">Fused warp + detail</th><th class="num">Upload</th><th class="num">Readback</th><th class="num">Kernel mean</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="case-name">720p Competitive</span></td><td class="num">0.145</td><td class="num">0.161</td><td class="num">0.338</td><td class="num">6.95</td><td class="num">3.89</td><td class="num td-strong">0.645</td></tr>
+                <tr><td><span class="case-name">720p Quality</span></td><td class="num">0.499</td><td class="num">0.409</td><td class="num">0.301</td><td class="num">7.17</td><td class="num">4.71</td><td class="num td-strong">1.209</td></tr>
+                <tr><td><span class="case-name">1080p Competitive</span></td><td class="num">0.199</td><td class="num">0.280</td><td class="num">0.653</td><td class="num">15.90</td><td class="num">7.62</td><td class="num td-strong">1.132</td></tr>
+                <tr><td><span class="case-name">1080p Quality</span></td><td class="num">0.650</td><td class="num">0.860</td><td class="num">0.647</td><td class="num">15.86</td><td class="num">8.88</td><td class="num td-strong">2.157</td></tr>
+                <tr><td><span class="case-name">720p Offline</span></td><td class="num">0.551</td><td class="num">0.617</td><td class="num">0.316</td><td class="num">7.06</td><td class="num">5.00</td><td class="num td-strong">1.485</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">
+          <span class="t-ar">قيم المراحل متوسطات سجّلتها مِنصّة القياس؛ قد تختلف عن متوسط الطوابع بمقدار أقل من 0.02 ms بسبب التقريب وتداخل الإرسال. الرفع والاسترجاع (6.9–15.9 و3.9–8.9 ms) يهيمنان على الزمن الكلي — وهذا هدف العمل القادم (نقل بدون نسخ عبر DXGI).</span>
+          <span class="t-en">Stage values are means recorded by the harness; they can differ from the timestamped kernel mean by sub-0.02 ms due to rounding and dispatch overlap. Upload and readback (6.9–15.9 and 3.9–8.9 ms) dominate end-to-end latency — the explicit next target (zero-copy DXGI).</span>
+        </p>
+
+        <h3 class="subhead"><span class="idx">1.3</span> <span class="t-ar">ثلاثة أجيال على الجهاز نفسه</span><span class="t-en">Three generations, one machine</span></h3>
+        <div class="table-wrap">
+          <div class="t-ar">
+            <table>
+              <caption>الجدول 3 — v1 (معالج) مقابل v2 وv3 (GPU) بالميلي ثانية</caption>
+              <thead>
+                <tr><th>الحالة</th><th class="num">v1 — CPU كامل</th><th class="num">v2 — نواة GPU</th><th class="num">v3 — نواة GPU</th><th class="num">التسريع v2→v3</th><th class="num">E2E من v2 إلى v3</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="case-name">720p تنافسي</span></td><td class="num">22.93 ms</td><td class="num">1.467 ms</td><td class="num td-strong">0.645 ms</td><td class="num">2.27×</td><td class="num">12.97 → 11.03 ms</td></tr>
+                <tr><td><span class="case-name">720p جودة</span></td><td class="num">27.18 ms</td><td class="num">4.152 ms</td><td class="num td-strong">1.209 ms</td><td class="num">3.43×</td><td class="num">17.71 → 12.09 ms</td></tr>
+                <tr><td><span class="case-name">1080p تنافسي</span></td><td class="num">44.48 ms</td><td class="num">5.652 ms</td><td class="num td-strong">1.132 ms</td><td class="num">4.99×</td><td class="num">34.50 → 23.72 ms</td></tr>
+                <tr><td><span class="case-name">1080p جودة</span></td><td class="num">55.14 ms</td><td class="num">8.174 ms</td><td class="num td-strong">2.157 ms</td><td class="num">3.79×</td><td class="num">36.60 → 24.94 ms</td></tr>
+                <tr><td><span class="case-name">720p دون اتصال</span></td><td class="num">27.32 ms</td><td class="num">1.797 ms</td><td class="num td-strong">1.485 ms</td><td class="num">1.21×</td><td class="num">12.45 → 12.23 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t-en">
+            <table>
+              <caption>Table 3 — v1 (CPU) vs v2 and v3 (GPU) in milliseconds</caption>
+              <thead>
+                <tr><th>Case</th><th class="num">v1 — CPU full</th><th class="num">v2 — GPU kernel</th><th class="num">v3 — GPU kernel</th><th class="num">v2→v3 speed-up</th><th class="num">E2E v2 → v3</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="case-name">720p Competitive</span></td><td class="num">22.93 ms</td><td class="num">1.467 ms</td><td class="num td-strong">0.645 ms</td><td class="num">2.27×</td><td class="num">12.97 → 11.03 ms</td></tr>
+                <tr><td><span class="case-name">720p Quality</span></td><td class="num">27.18 ms</td><td class="num">4.152 ms</td><td class="num td-strong">1.209 ms</td><td class="num">3.43×</td><td class="num">17.71 → 12.09 ms</td></tr>
+                <tr><td><span class="case-name">1080p Competitive</span></td><td class="num">44.48 ms</td><td class="num">5.652 ms</td><td class="num td-strong">1.132 ms</td><td class="num">4.99×</td><td class="num">34.50 → 23.72 ms</td></tr>
+                <tr><td><span class="case-name">1080p Quality</span></td><td class="num">55.14 ms</td><td class="num">8.174 ms</td><td class="num td-strong">2.157 ms</td><td class="num">3.79×</td><td class="num">36.60 → 24.94 ms</td></tr>
+                <tr><td><span class="case-name">720p Offline</span></td><td class="num">27.32 ms</td><td class="num">1.797 ms</td><td class="num td-strong">1.485 ms</td><td class="num">1.21×</td><td class="num">12.45 → 12.23 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">
+          <span class="t-ar"><strong>الجودة لا تتراجع:</strong> v1 PSNR 27.34–27.91 dB وSSIM 0.977–0.979؛ v2 وv3 متطابقان عند 33.01–35.06 dB و0.993–0.995 لأن التسريع جاء من إعادة تنظيم النواة وخفض حجم التدفق لا من خفض الجودة. المصادر: <span class="ltr">results.json</span> (v1 CPU)، <span class="ltr">results_v2_gpu.json</span>، <span class="ltr">results_v3_gpu.json</span>.</span>
+          <span class="t-en"><strong>Fidelity does not regress:</strong> v1 CPU reference measured PSNR 27.34–27.91 dB and SSIM 0.977–0.979; v2 and v3 both measure 33.01–35.06 dB and 0.993–0.995 — the speed-up comes from restructuring the kernel, not lowering quality. Sources: results.json (v1 CPU), results_v2_gpu.json, results_v3_gpu.json.</span>
+        </p>
+
+        <h3 class="subhead"><span class="idx">1.4</span> <span class="t-ar">الرسوم البيانية</span><span class="t-en">Figures</span></h3>
+        <div class="charts-grid">
+          <figure class="chart-plate reveal">
+            <img src="charts/01_latency_budget.png" width="1600" height="900" loading="lazy" decoding="async"
+                 data-alt-ar="رسم بياني: زمن الاستجابة عبر الأجيال وميزانيات الأوضاع"
+                 data-alt-en="Chart: latency across generations and mode budgets"
+                 alt="Chart: latency across generations and mode budgets">
+            <figcaption>
+              <span class="fig-no">Fig. 01</span>
+              <span class="t-ar">زمن النواة عبر الأجيال: v1 على المعالج مقابل نواة v2 وv3 على GPU، مع خطوط ميزانية كل وضع (4.2 / 8.3 / 33.3 ms).</span>
+              <span class="t-en">Latency across generations: v1 CPU full pipeline vs v2/v3 GPU kernels, with per-mode budgets (4.2 / 8.3 / 33.3 ms).</span>
+              <span class="src">src: benchmarks/results.json · results_v2_gpu.json · results_v3_gpu.json</span>
+            </figcaption>
+          </figure>
+          <figure class="chart-plate reveal">
+            <img src="charts/02_reconstruction_quality.png" width="1600" height="900" loading="lazy" decoding="async"
+                 data-alt-ar="رسم بياني: جودة إعادة البناء PSNR وSSIM عبر الأجيال"
+                 data-alt-en="Chart: reconstruction quality PSNR and SSIM across generations"
+                 alt="Chart: reconstruction quality PSNR and SSIM across generations">
+            <figcaption>
+              <span class="fig-no">Fig. 02</span>
+              <span class="t-ar">جودة إعادة البناء مقابل الحقيقة التحليلية: v3 يطابق v2 تمامًا في PSNR/SSIM؛ المكسب كله في زمن النواة.</span>
+              <span class="t-en">Reconstruction quality against analytic ground truth: v3 matches v2 exactly in PSNR/SSIM; the entire gain is kernel time.</span>
+              <span class="src">src: benchmarks/results.json · results_v2_gpu.json · results_v3_gpu.json</span>
+            </figcaption>
+          </figure>
+          <figure class="chart-plate reveal">
+            <img src="charts/03_phase_breakdown.png" width="1600" height="900" loading="lazy" decoding="async"
+                 data-alt-ar="رسم بياني: تفكيك مراحل نواة v3"
+                 data-alt-en="Chart: v3 kernel stage breakdown"
+                 alt="Chart: v3 kernel stage breakdown">
+            <figcaption>
+              <span class="fig-no">Fig. 03</span>
+              <span class="t-ar">تفكيك مراحل نواة v3: التدفق الأمامي والعكسي ثم الاندماج المدموج (warp + تفاصيل) — كلها دون 2.2 ms في المتوسط.</span>
+              <span class="t-en">v3 kernel stage breakdown: forward and backward flow plus the single fused warp + detail pass — all means below 2.2 ms.</span>
+              <span class="src">src: benchmarks/results_v3_gpu.json</span>
+            </figcaption>
+          </figure>
+          <figure class="chart-plate reveal">
+            <img src="charts/04_throughput.png" width="1600" height="900" loading="lazy" decoding="async"
+                 data-alt-ar="رسم بياني: الإنتاجية المحتملة مقابل عنق زمن النقل"
+                 data-alt-en="Chart: throughput potential versus host transfer bottleneck"
+                 alt="Chart: throughput potential versus host transfer bottleneck">
+            <figcaption>
+              <span class="fig-no">Fig. 04</span>
+              <span class="t-ar">الإنتاجية النظرية للنواة مقابل الزمن الكلي E2E: الرفع والاسترجاع يحكمان السقف الحالي.</span>
+              <span class="t-en">Theoretical kernel throughput versus end-to-end latency: host upload and readback set the current ceiling.</span>
+              <span class="src">src: benchmarks/results_v3_gpu.json</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 — GOVERNOR & LIVE TELEMETRY
+         ============================================================ -->
+    <section class="section" id="governor" aria-labelledby="h-governor">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">02 —</span>
+          <h2 id="h-governor"><span class="t-ar">الحاكم والتلمترية الحية</span><span class="t-en">Governor &amp; live telemetry</span></h2>
+          <div class="rule-tab"></div>
+          <p class="section-lede">
+            <span class="t-ar">الحاكم التنبؤي v3 يراقب EMA (<span class="ltr">α = 0.15</span>) و<span class="ltr">p95</span> على نافذة 240 عيّنة، وضغط VRAM، وعمق الطابور، وتعقيد الحركة، وقفزات تغيّر المشهد، والاتجاه الحراري (استطلاع كل 750 ms وانحدار على 10 عينات). ينتقل بين <span class="ltr">FULL → REDUCED → MINIMAL → BYPASS</span> مع إعادة استطلاع بعد 90 إطارًا مكتومًا. الوضع التلقائي دلالي: 500 ms للانتقال إلى التنافس، و2000 ms للعودة إلى الجودة، وتدرّج <span class="ltr">t</span> من 1.2 إلى 1.5 خلال 100 ms.</span>
+            <span class="t-en">The predictive governor v3 watches EMA latency (α = 0.15), a 240-sample p95 window, VRAM pressure, queue depth, motion complexity, scene-change spikes, and a thermal trend (750 ms polling, 10-sample regression). It steps FULL → REDUCED → MINIMAL → BYPASS with a 90-frame re-probe so bypass can never be permanent. Semantic auto mode switches Quality → Competitive after 500 ms of fast input, back after 2000 ms of calm, and ramps t from 1.2 to 1.5 over 100 ms.</span>
+          </p>
+        </div>
+
+        <h3 class="subhead"><span class="idx">2.1</span> <span class="t-ar">أوضاع التشغيل</span><span class="t-en">Operating modes</span></h3>
+        <div class="table-wrap">
+          <div class="t-ar">
+            <table>
+              <caption>الجدول 4 — مصفوفة الأوضاع (إعدادات v3.0.0)</caption>
+              <thead>
+                <tr><th>الوضع</th><th class="num">الميزانية</th><th class="num">هدف التحديث</th><th>التوليف</th><th class="num">حجم التدفق</th><th class="num">نصف قطر البحث</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="case-name">تنافسي Competitive</span></td><td class="num">4.2 ms</td><td class="num">240 Hz</td><td>استقراء · <span class="ltr">t = 1.5</span></td><td class="num">0.35</td><td class="num">2</td></tr>
+                <tr><td><span class="case-name">جودة Quality</span></td><td class="num">8.3 ms</td><td class="num">120 Hz</td><td>استيفاء · <span class="ltr">t = 0.5</span></td><td class="num">0.50</td><td class="num">3</td></tr>
+                <tr><td><span class="case-name">دون اتصال Offline</span></td><td class="num">33.3 ms</td><td class="num">30 Hz</td><td>استيفاء · <span class="ltr">t = 0.5</span></td><td class="num">0.50</td><td class="num">3</td></tr>
+                <tr><td><span class="case-name">تلقائي Auto</span></td><td class="num">8.3 ms</td><td class="num">120 Hz في live</td><td>يبدأ من الجودة ← التنافس وفق الإدخال</td><td class="num">0.50 ← متكيّف</td><td class="num">3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t-en">
+            <table>
+              <caption>Table 4 — mode matrix (v3.0.0 presets)</caption>
+              <thead>
+                <tr><th>Mode</th><th class="num">Budget</th><th class="num">Target refresh</th><th>Synthesis</th><th class="num">Flow scale</th><th class="num">Search radius</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="case-name">Competitive</span></td><td class="num">4.2 ms</td><td class="num">240 Hz</td><td>Extrapolate · t = 1.5</td><td class="num">0.35</td><td class="num">2</td></tr>
+                <tr><td><span class="case-name">Quality</span></td><td class="num">8.3 ms</td><td class="num">120 Hz</td><td>Interpolate · t = 0.5</td><td class="num">0.50</td><td class="num">3</td></tr>
+                <tr><td><span class="case-name">Offline</span></td><td class="num">33.3 ms</td><td class="num">30 Hz</td><td>Interpolate · t = 0.5</td><td class="num">0.50</td><td class="num">3</td></tr>
+                <tr><td><span class="case-name">Auto</span></td><td class="num">8.3 ms</td><td class="num">120 Hz in live</td><td>Starts Quality → Competitive on input</td><td class="num">0.50 → adaptive</td><td class="num">3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-note">
+          <span class="t-ar"><strong>التجاوز الصلب:</strong> <span class="ltr">p95 &gt; 1.8 ×</span> الميزانية، أو تجاوز VRAM للسقف (2560 MB)، أو عمق الطابور &gt; 5، أو إخفاقان متتاليان، أو «رفرفة» إدخال قصوى (سرعة &gt; 2200 px/s أو تسارع &gt; 18000 px/s²)، أو حرارة ≥ 90 °C تحت ضغط حراري ← <span class="ltr">BYPASS</span>. الإخفاقان المتتاليان أو الرفرفة القصوى يخفضان المضاعف إلى 1× أصلي. الضغط اللين يخفض حجم التدفق 0.05 (0.08 لقفزات المشهد/الحرارة) ويتقدّم حالة واحدة؛ والهدوء المستمر (&gt; 20 عيّنة) يعيد خطوة واحدة؛ وبعد 90 إطارًا مكتومًا يعيد الحاكم الاستطلاع من <span class="ltr">MINIMAL</span>.</span>
+          <span class="t-en"><strong>Hard bypass:</strong> p95 &gt; 1.8 × budget, VRAM above the 2560 MB engine ceiling, queue depth &gt; 5, two consecutive deadline misses, extreme input flick (velocity &gt; 2200 px/s or acceleration &gt; 18000 px/s²), or ≥ 90 °C under thermal pressure → BYPASS. Two consecutive misses or extreme flick also drop the multiplier to 1× native. Soft pressure steps flow scale down 0.05 (0.08 for scene/thermal spikes) and advances one state; sustained headroom (&gt; 20 samples) restores one step; after 90 bypassed frames the governor re-probes at MINIMAL.</span>
+        </p>
+
+        <h3 class="subhead"><span class="idx">2.2</span> <span class="t-ar">التلمترية الحية — قراءة صادقة</span><span class="t-en">Live telemetry — honest reading</span></h3>
+        <div class="table-wrap">
+          <div class="t-ar">
+            <table>
+              <caption>الجدول 5 — تشغيلان حيّان تكامليان (المسار المرجعي CPU)</caption>
+              <thead>
+                <tr><th>القياس</th><th>تشغيل الشاشة التلقائي — 15 ثانية</th><th>اختبار الإجهاد الدلالي — 12 ثانية</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>الدقة / المصدر</td><td><span class="ltr">1920×1080</span> / التقاط شاشة GDI حقيقي</td><td><span class="ltr">1280×720</span> / توليفي مع نبضات إدخال سريعة حتمية (1.2 s / 2.4 s)</td></tr>
+                <tr><td>الإطارات / المُسقَطة</td><td><span class="ltr">491 / 1</span></td><td><span class="ltr">720 / 0</span></td></tr>
+                <tr><td>الإدخال ← الخرج (fps)</td><td><span class="ltr">16.34 → 32.68</span></td><td><span class="ltr">29.80 → 59.60</span></td></tr>
+                <tr><td>تبديلات الوضع / الوضع النهائي</td><td><span class="ltr">1 / Competitive</span></td><td><span class="ltr">1 / Competitive</span></td></tr>
+                <tr><td>حالة الحاكم النهائية / نسبة التجاوز</td><td><span class="ltr">BYPASS / 1.00</span></td><td><span class="ltr">MINIMAL / 1.00</span></td></tr>
+                <tr><td>قيمة t النهائية / متوسط حجم التدفق</td><td><span class="ltr">1.50 / 0.30</span></td><td><span class="ltr">1.50 / 0.28</span></td></tr>
+                <tr><td>أصل الإطارات (أصلي / مستوفى / مستقرأ / مكرر)</td><td><span class="ltr">0 / 2 / 4 / 485</span></td><td><span class="ltr">0 / 1 / 7 / 712</span></td></tr>
+                <tr><td>زمن الاستجابة EMA / p95 / p99</td><td><span class="ltr">0.0094 / 0.0022 / 37.21 ms</span></td><td><span class="ltr">0.00092 / 0.0029 / 0.0058 ms</span></td></tr>
+                <tr><td>VRAM على مستوى النظام / ميزانية المحرّك</td><td><span class="ltr">3688 / 2560 MB</span></td><td><span class="ltr">3684 / 2560 MB</span></td></tr>
+                <tr><td>المزوّد / الهدف Hz / سياسة الثبات</td><td><span class="ltr">ffx_wgsl_hierarchical / 120 Hz / 500 · 2000 · 100 ms</span></td><td><span class="ltr">ffx_wgsl_hierarchical / 120 Hz / 500 · 2000 · 100 ms</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t-en">
+            <table>
+              <caption>Table 5 — two integrated live runs (CPU reference path)</caption>
+              <thead>
+                <tr><th>Metric</th><th>Live screen run, auto — 15 s</th><th>Semantic flapping stress — 12 s</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Resolution / source</td><td>1920×1080 / real GDI screen capture</td><td>1280×720 / synthetic with deterministic fast-input bursts (1.2 s / 2.4 s)</td></tr>
+                <tr><td>Frames / dropped</td><td>491 / 1</td><td>720 / 0</td></tr>
+                <tr><td>Input → output FPS</td><td>16.34 → 32.68</td><td>29.80 → 59.60</td></tr>
+                <tr><td>Mode switches / final mode</td><td>1 / Competitive</td><td>1 / Competitive</td></tr>
+                <tr><td>Final governor state / bypass rate</td><td>BYPASS / 1.00</td><td>MINIMAL / 1.00</td></tr>
+                <tr><td>Final t / average flow scale</td><td>1.50 / 0.30</td><td>1.50 / 0.28</td></tr>
+                <tr><td>Frame origin (Native / Interp / Extrap / Dup)</td><td>0 / 2 / 4 / 485</td><td>0 / 1 / 7 / 712</td></tr>
+                <tr><td>Latency EMA / p95 / p99</td><td>0.0094 / 0.0022 / 37.21 ms</td><td>0.00092 / 0.0029 / 0.0058 ms</td></tr>
+                <tr><td>System VRAM used / engine budget</td><td>3688 / 2560 MB</td><td>3684 / 2560 MB</td></tr>
+                <tr><td>Provider / target Hz / dwell policy</td><td>ffx_wgsl_hierarchical / 120 Hz / 500 · 2000 · 100 ms</td><td>ffx_wgsl_hierarchical / 120 Hz / 500 · 2000 · 100 ms</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="note note--amber">
+          <p>
+            <span class="t-ar"><strong>ماذا تقول هذه الأرقام فعلًا؟</strong> حلقة <span class="ltr">live</span> في v3.0.0 تشغّل <strong>مسار المعالج المرجعي</strong> (وليست نوى GPU) وتستطلع <span class="ltr">nvidia-smi</span> كل 60 تكرارًا. وبما أن VRAM على مستوى النظام (~3.7 GB) يتجاوز سقف المحرّك (2560 MB)، يرى الحاكم ضغط VRAM من العيّنة الأولى فيتجاوز معظم الإطارات — وهو <strong>السلوك الآمن الصحيح</strong> تحت مواعيد صارمة، وليس ادعاءً لأداء GPU. يؤكد اختبار الإجهاد الدلالي أن منطق الثبات والتدرّج ينجز تبديلًا واحدًا (الجودة ← التنافس)، ويصل إلى <span class="ltr">t = 1.5</span>، وأن إعادة الاستطلاع بعد 90 إطارًا تنقل الحاكم من <span class="ltr">BYPASS</span> إلى <span class="ltr">MINIMAL</span>. أرقام GPU الحقيقية هي الواردة في جدول <span class="ltr">bench --gpu</span> فقط.</span>
+            <span class="t-en"><strong>What these numbers actually say:</strong> the v3.0.0 live loop runs the <strong>CPU reference synthesis path</strong> (not the wgpu kernels) and samples nvidia-smi every 60 iterations. Because system-wide VRAM (~3.7 GB) already exceeds the engine's 2560 MB ceiling, the governor sees VRAM pressure from the first sample and bypasses most frames — the <strong>correct safety outcome</strong> under strict deadlines, not a GPU performance claim. The semantic-stress run confirms that dwell/ramp logic switches exactly once (Quality → Competitive), reaches t = 1.5, and that the 90-frame re-probe moves the governor from BYPASS to MINIMAL. Real GPU pipeline numbers come only from bench --gpu (tables above).</span>
+          </p>
+        </div>
+        <div class="figure-single">
+          <figure class="chart-plate reveal">
+            <img src="charts/05_governor_telemetry.png" width="1600" height="900" loading="lazy" decoding="async"
+                 data-alt-ar="رسم بياني: تلمترية الحاكم وأصل الإطارات في تشغيلَي live"
+                 data-alt-en="Chart: governor telemetry and frame origins across the two live runs"
+                 alt="Chart: governor telemetry and frame origins across the two live runs">
+            <figcaption>
+              <span class="fig-no">Fig. 05</span>
+              <span class="t-ar">تلمترية الحاكم في حلقة <span class="ltr">live</span> (المسار المرجعي CPU): الحالة، نسبة التجاوز، أصل الإطارات، والكمون اللحظي عبر تشغيل الشاشة واختبار الإجهاد الدلالي.</span>
+              <span class="t-en">Governor telemetry in the live loop (CPU reference path): final state, bypass rate, frame origins, and latency across the screen run and the semantic-stress harness.</span>
+              <span class="src">src: benchmarks/live_v3_auto.json · live_v3_semantic_stress.json</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 — ARCHITECTURE & PROVENANCE
+         ============================================================ -->
+    <section class="section" id="architecture" aria-labelledby="h-architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">03 —</span>
+          <h2 id="h-architecture"><span class="t-ar">البنية وسجل الأدلة</span><span class="t-en">Architecture &amp; provenance</span></h2>
+          <div class="rule-tab"></div>
+          <p class="section-lede">
+            <span class="t-ar">مساحة عمل Cargo من عشر حِزم: ستّ طبقات وظيفية (<span class="ltr">P0–P5</span>) + طبقة حوسبة GPU مستقلة (<span class="ltr">kairos-gpu</span>) + بروتوكول <span class="ltr">sidecar</span> + واجهة <span class="ltr">CLI</span>. كل ادعاء في هذا الموقع يحمل تصنيفًا واحدًا من ثلاثة: <span class="ltr">MEASURED</span> أو <span class="ltr">IMPLEMENTED</span> أو <span class="ltr">DESIGNED</span>.</span>
+            <span class="t-en">A ten-crate Cargo workspace: six functional planes (P0–P5), a separate GPU compute crate, a sidecar protocol crate, and one CLI composition root. Every claim on this site carries one of three labels: MEASURED, IMPLEMENTED, or DESIGNED.</span>
+          </p>
+        </div>
+
+        <h3 class="subhead"><span class="idx">3.1</span> <span class="t-ar">الطبقات والحِزم</span><span class="t-en">Planes &amp; crates</span></h3>
+        <div class="table-wrap">
+          <div class="t-ar">
+            <table>
+              <caption>الجدول 6 — خريطة الحِزم والمسؤوليات (v3.0.0)</caption>
+              <thead>
+                <tr><th>الطبقة</th><th>الحِزمة</th><th>المسؤولية</th><th>الحالة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="td-strong">P0 Intake</td><td><span class="mono">kairos-intake</span></td><td>مصدر توليفي تحليلي؛ التقاط شاشة GDI عبر BitBlt؛ أقنعة التغيّر ومناطق الاهتمام</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span></td></tr>
+                <tr><td class="td-strong">P1 Motion</td><td><span class="mono">kairos-motion</span></td><td>مطابقة كتل هرمية SAD مع ثقة أمامية-خلفية وفوتومترية، وأسبقية من الرتبة الثانية، وواجهة <span class="ltr">OpticalFlowProvider</span></td><td class="td-chip"><span class="chip chip--measured">MEASURED</span> <span class="chip chip--neutral">CPU</span></td></tr>
+                <tr><td class="td-strong">P2 Temporal</td><td><span class="mono">kairos-temporal</span></td><td>استيفاء واستقراء واعٍ بالثقة والحجب، حارس تشوّه، وبوابة أمان ترجع إلى الإطار الحقيقي الأقرب</td><td class="td-chip"><span class="chip chip--measured">MEASURED</span></td></tr>
+                <tr><td class="td-strong">P3 Detail</td><td><span class="mono">kairos-detail</span></td><td>مرشّح تمرير عالٍ واحد على الإضاءة (Luma) مع أسبقية مركزية وكبح تحت الحركة</td><td class="td-chip"><span class="chip chip--measured">MEASURED</span> <span class="chip chip--neutral">FUSED ON GPU</span></td></tr>
+                <tr><td class="td-strong">P4 Governor</td><td><span class="mono">kairos-governor</span></td><td>تحكم تنبؤي بـ EMA/p95 وVRAM والطابور والتعقيد والمشهد والحرارة؛ FULL→REDUCED→MINIMAL→BYPASS؛ إعادة استطلاع 90 إطارًا؛ وضع تلقائي دلالي بثبات وتدرّج</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span></td></tr>
+                <tr><td class="td-strong">P5 Present</td><td><span class="mono">kairos-present</span></td><td>أولوية MMCSS «Games»، طابور SPSC عبر rtrb، موزّع واعٍ بـ VRR يُسقط الإطارات القديمة، وتلمترية</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span></td></tr>
+                <tr><td class="td-strong">GPU compute</td><td><span class="mono">kairos-gpu</span></td><td>wgpu 22 / Vulkan: <span class="ltr">flow_main</span> مرتين (أمامي/عكسي) + <span class="ltr">warp_main</span> واحدة مدموجة؛ استعلامات طوابع زمنية GPU؛ مخازن مقيمة</td><td class="td-chip"><span class="chip chip--measured">MEASURED</span></td></tr>
+                <tr><td class="td-strong">Sidecar</td><td><span class="mono">kairos-sidecar</span></td><td>بروتوكول <span class="ltr">KAIROS_SIDECAR_V1</span> (السحر <span class="ltr">KSV1</span>، فهرس الإطار، مؤقت QPC، مصفوفتا العرض-الإسقاط، أبعاد العمق) + قارئ محلي</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span> <span class="chip chip--neutral">PROTOCOL</span></td></tr>
+                <tr><td class="td-strong">CLI</td><td><span class="mono">kairos-cli</span></td><td>الثنائي الوحيد: <span class="ltr">info</span>، <span class="ltr">bench [--gpu]</span>، <span class="ltr">live</span>؛ تجميع المكوّنات وتوليد JSON العتاد والتلمترية</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t-en">
+            <table>
+              <caption>Table 6 — crate map and responsibilities (v3.0.0)</caption>
+              <thead>
+                <tr><th>Plane</th><th>Crate</th><th>Responsibility</th><th>State</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="td-strong">P0 Intake</td><td><span class="mono">kairos-intake</span></td><td>Analytic synthetic source; GDI BitBlt screen grab; change masks and ROI helpers</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span></td></tr>
+                <tr><td class="td-strong">P1 Motion</td><td><span class="mono">kairos-motion</span></td><td>Hierarchical SAD block matching with forward/backward and photometric confidence, second-order prior, OpticalFlowProvider trait</td><td class="td-chip"><span class="chip chip--measured">MEASURED</span> <span class="chip chip--neutral">CPU</span></td></tr>
+                <tr><td class="td-strong">P2 Temporal</td><td><span class="mono">kairos-temporal</span></td><td>Confidence/occlusion-aware interpolation and extrapolation, ghosting guard, nearest-frame safety gate</td><td class="td-chip"><span class="chip chip--measured">MEASURED</span></td></tr>
+                <tr><td class="td-strong">P3 Detail</td><td><span class="mono">kairos-detail</span></td><td>Single luma high-pass with centre-saliency prior and motion suppression</td><td class="td-chip"><span class="chip chip--measured">MEASURED</span> <span class="chip chip--neutral">FUSED ON GPU</span></td></tr>
+                <tr><td class="td-strong">P4 Governor</td><td><span class="mono">kairos-governor</span></td><td>Predictive EMA/p95, VRAM, queue, complexity, scene and thermal control; FULL→REDUCED→MINIMAL→BYPASS; 90-frame re-probe; semantic auto dwell/ramp</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span></td></tr>
+                <tr><td class="td-strong">P5 Present</td><td><span class="mono">kairos-present</span></td><td>MMCSS “Games” priority, rtrb SPSC queue, VRR-aware pacer with stale-frame drops, telemetry snapshots</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span></td></tr>
+                <tr><td class="td-strong">GPU compute</td><td><span class="mono">kairos-gpu</span></td><td>wgpu 22 / Vulkan: flow_main dispatched twice (A→B, B→A) plus one fused warp_main pass (consistency, occlusion/ghosting guard, warp, luma detail); GPU timestamps; resident buffers</td><td class="td-chip"><span class="chip chip--measured">MEASURED</span></td></tr>
+                <tr><td class="td-strong">Sidecar</td><td><span class="mono">kairos-sidecar</span></td><td>KAIROS_SIDECAR_V1 protocol (KSV1 magic, frame index, QPC ticks, view-projection matrices, depth metadata) and local reader</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span> <span class="chip chip--neutral">PROTOCOL</span></td></tr>
+                <tr><td class="td-strong">CLI</td><td><span class="mono">kairos-cli</span></td><td>The only binary: info, bench [--gpu], live; composition root and hardware/telemetry JSON</td><td class="td-chip"><span class="chip chip--implemented">IMPLEMENTED</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="subhead"><span class="idx">3.2</span> <span class="t-ar">سجل الأدلة</span><span class="t-en">Provenance ledger</span></h3>
+        <div class="table-wrap">
+          <div class="t-ar">
+            <table>
+              <caption>الجدول 7 — ما قيس، وما نُفّذ، وما هو مصمَّم فقط</caption>
+              <thead>
+                <tr><th>المجال</th><th>الحالة</th><th>الدليل / الحدّ</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>خط أنابيب v1 المرجعي على المعالج</td><td><span class="chip chip--measured">MEASURED</span></td><td><span class="ltr">benchmarks/results.json</span> — 5 حالات × 120 إطارًا</td></tr>
+                <tr><td>حوسبة wgpu/Vulkan في v2 وv3</td><td><span class="chip chip--measured">MEASURED</span></td><td><span class="ltr">results_v2_gpu.json</span> و<span class="ltr">results_v3_gpu.json</span> مع طوابع زمنية GPU</td></tr>
+                <tr><td>الحاكم التنبؤي v3 (ثبات/تدرّج/حراري/تجاوز/إعادة استطلاع)</td><td><span class="chip chip--implemented">IMPLEMENTED</span></td><td><span class="ltr">crates/kairos-governor</span>؛ اختُبر آليًا في الإجهاد الدلالي</td></tr>
+                <tr><td>حلقة live التكاملية (التقاط GDI، طابور، حاكم، موزّع، تلمترية)</td><td><span class="chip chip--implemented">IMPLEMENTED</span> <span class="chip chip--measured">MEASURED · CPU PATH</span></td><td><span class="ltr">live_v3_auto.json</span> و<span class="ltr">live_v3_semantic_stress.json</span></td></tr>
+                <tr><td>تجريد مزوّد التدفق <span class="ltr">OpticalFlowProvider</span></td><td><span class="chip chip--implemented">IMPLEMENTED · API</span></td><td>يُقرأ <span class="ltr">--provider</span> ويُسجَّل؛ كلا النوعين يحوَّلان حاليًا إلى نفس المقدِّر؛ توزيع FFX WGSL / tiled-FP16 على GPU <span class="chip chip--designed">DESIGNED</span></td></tr>
+                <tr><td>بروتوكول <span class="ltr">KAIROS_SIDECAR_V1</span> (<span class="ltr">KSV1</span>)</td><td><span class="chip chip--implemented">IMPLEMENTED · PROTOCOL</span></td><td><span class="ltr">crates/kairos-sidecar</span>؛ ربط الذاكرة المشتركة مع المحركات نقطة تكامل</td></tr>
+                <tr><td>النقل بدون نسخ عبر DXGI (<span class="ltr">OpenSharedHandle</span>)</td><td><span class="chip chip--designed">DESIGNED</span></td><td>غير موجود في هذا البناء</td></tr>
+                <tr><td>سلسلة تبديل CASO / Flip-Discard</td><td><span class="chip chip--designed">DESIGNED</span></td><td>ملاحظات إعداد وقدرات فقط</td></tr>
+                <tr><td>طبقة HUD شفافة (<span class="ltr">--overlay</span>)</td><td><span class="chip chip--designed">DESIGNED</span></td><td>العَلَم يُقرأ ويُسجَّل دون نافذة مرسومة</td></tr>
+                <tr><td>ربط NVIDIA Optical Flow SDK / NVML وخطافات <span class="ltr">WM_INPUT</span></td><td><span class="chip chip--designed">DESIGNED</span></td><td>لا استدعاءات SDK؛ التلمترية عبر <span class="ltr">nvidia-smi</span>؛ الحاكم يستقبل <span class="ltr">InputSignals</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="t-en">
+            <table>
+              <caption>Table 7 — what was measured, implemented, and only designed</caption>
+              <thead>
+                <tr><th>Area</th><th>Status</th><th>Evidence / boundary</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>v1 CPU reference pipeline</td><td><span class="chip chip--measured">MEASURED</span></td><td>benchmarks/results.json — 5 cases × 120 frames</td></tr>
+                <tr><td>wgpu/Vulkan compute in v2 and v3</td><td><span class="chip chip--measured">MEASURED</span></td><td>results_v2_gpu.json and results_v3_gpu.json with GPU timestamps</td></tr>
+                <tr><td>Predictive governor v3 (dwell/ramp/thermal/bypass/re-probe)</td><td><span class="chip chip--implemented">IMPLEMENTED</span></td><td>crates/kairos-governor; exercised by the semantic-stress harness</td></tr>
+                <tr><td>Integrated live loop (GDI capture, queue, governor, pacer, telemetry)</td><td><span class="chip chip--implemented">IMPLEMENTED</span> <span class="chip chip--measured">MEASURED · CPU PATH</span></td><td>live_v3_auto.json and live_v3_semantic_stress.json</td></tr>
+                <tr><td>OpticalFlowProvider abstraction</td><td><span class="chip chip--implemented">IMPLEMENTED · API</span></td><td>--provider is parsed and recorded; both kinds currently map to the same estimator; dedicated FFX WGSL / tiled-FP16 GPU dispatch <span class="chip chip--designed">DESIGNED</span></td></tr>
+                <tr><td>KAIROS_SIDECAR_V1 (KSV1) protocol</td><td><span class="chip chip--implemented">IMPLEMENTED · PROTOCOL</span></td><td>crates/kairos-sidecar; OS shared-memory mapping is an integration point</td></tr>
+                <tr><td>DXGI zero-copy capture (OpenSharedHandle)</td><td><span class="chip chip--designed">DESIGNED</span></td><td>Not in this build</td></tr>
+                <tr><td>CASO / Flip-Discard swapchain presentation</td><td><span class="chip chip--designed">DESIGNED</span></td><td>Config/capability notes only</td></tr>
+                <tr><td>Transparent HUD overlay (--overlay)</td><td><span class="chip chip--designed">DESIGNED</span></td><td>Flag parsed and recorded; no layered window rendered</td></tr>
+                <tr><td>NVIDIA Optical Flow SDK / NVML and real WM_INPUT hooks</td><td><span class="chip chip--designed">DESIGNED</span></td><td>No SDK calls; telemetry via nvidia-smi; governor accepts InputSignals</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="subhead"><span class="idx">3.3</span> <span class="t-ar">حدود معلنة وتهديدات الصلاحية</span><span class="t-en">Stated boundaries &amp; threats to validity</span></h3>
+        <ul class="limits">
+          <li>
+            <span class="t-ar"><strong>مشاهد توليفية فقط:</strong> كل قيم PSNR/SSIM تُقاس مقابل مشهد تحليلي مستمر الزمن بحركة معروفة؛ الألعاب والفيديو الحقيقي يضيفان نسيجًا متكررًا وحجبًا وحركة غير صلبة. لا ندّعي تكافؤًا مع VFI المتعلَّم أو DLSS على محتوى إنتاجي.</span>
+            <span class="t-en"><strong>Synthetic scenes only:</strong> every PSNR/SSIM value is measured against an analytic continuous-time scene with known motion; real games and video add texture repetition, disocclusion and non-rigid motion. No parity with learned VFI or DLSS on production content is claimed.</span>
+          </li>
+          <li>
+            <span class="t-ar"><strong>نقطة عتاد واحدة:</strong> كل القياسات من حاسوب محمول واحد (i5-13450HX، RTX 3050 6GB Laptop GPU، فولكان، Windows 11 Pro، مشغّل 621.24). إعادة الإنتاج على AMD/Intel وسطح المكتب عمل مستقبلي.</span>
+            <span class="t-en"><strong>Single hardware point:</strong> every measurement comes from one laptop (i5-13450HX, RTX 3050 6GB Laptop GPU, Vulkan, Windows 11 Pro, driver 621.24). Cross-vendor replication (AMD/Intel, desktop GPUs) is future work.</span>
+          </li>
+          <li>
+            <span class="t-ar"><strong>النواة مقابل الزمن الكلي:</strong> متوسطات النواة المُختومة زمنيًا تستثني التغليف والرفع والاسترجاع في المضيف؛ E2E يشملها وهو كمون المسار الحالي الصادق. المسار بدون نسخ مصمَّم لا مقيس.</span>
+            <span class="t-en"><strong>Kernel vs end-to-end:</strong> GPU-timestamped kernel means exclude host packing, upload and readback; E2E includes them and is the honest current-path latency. The zero-copy path is designed, not measured.</span>
+          </li>
+          <li>
+            <span class="t-ar"><strong>حلقة live على مسار المعالج:</strong> تلمترية live ليست دليل أداء GPU؛ VRAM على مستوى النظام (أكبر من سقف 2560 MB على هذا الجهاز) يفعّل ضغط VRAM والتجاوز، وهو السلوك الآمن المقصود.</span>
+            <span class="t-en"><strong>Live loop uses the CPU reference path:</strong> live telemetry is not GPU-pipeline evidence; system-wide VRAM (above the 2560 MB engine budget on this laptop) triggers VRAM pressure and bypass, which is the intended safety behaviour.</span>
+          </li>
+          <li>
+            <span class="t-ar"><strong>مِنصّة إجهاد دلالي توليفية:</strong> <span class="ltr">live_v3_semantic_stress.json</span> يقود <span class="ltr">InputSignals</span> برمجيًا؛ خطافات <span class="ltr">WM_INPUT</span> الحقيقية غير منفّذة. الاختبار يتحقق من منطق الثبات والتدرّج لا من التقاط إدخال مستخدم حقيقي.</span>
+            <span class="t-en"><strong>Synthetic semantic-stress harness:</strong> live_v3_semantic_stress.json drives InputSignals programmatically; real WM_INPUT mouse hooks are not implemented. It validates dwell/ramp logic, not real user-input capture.</span>
+          </li>
+          <li>
+            <span class="t-ar"><strong>ملاحظة تراثية تجميلية:</strong> سطر المؤلف في <span class="ltr">bin/kairos.exe info</span> يطبع <span class="ltr">????</span> لأن ثوابت المؤلف في مصدر v3.0.0 تحمل رموزًا بديلة. لم يُعدَّل المصدر ولا الثنائي في إصدار التوثيق هذا؛ وهذه الصفحة والملفات البحثية وبيانات التوثيق تحمل الاسم الصحيح.</span>
+            <span class="t-en"><strong>Cosmetic legacy note:</strong> the author line of bin/kairos.exe info prints ???? because the author constants in the v3.0.0 source carry placeholder characters. Engine source and binary were not modified in this documentation release; this site, the dossier and the publication metadata carry the correct name.</span>
+          </li>
+          <li>
+            <span class="t-ar"><strong>ليست دعوى جودة إدراكية:</strong> PSNR/SSIM مقياسان للأمانة مقابل حقيقة توليفية، لا مقياسان للجمال أو الانطباع البصري.</span>
+            <span class="t-en"><strong>Not a perceptual-quality claim:</strong> PSNR/SSIM are fidelity metrics against synthetic ground truth, not perceptual-quality claims.</span>
+          </li>
+        </ul>
+        <p class="meta-links">
+          <a href="ARCHITECTURE.md"><span class="t-ar">المعمارية الكاملة (ARCHITECTURE.md)</span><span class="t-en">Full architecture (ARCHITECTURE.md)</span></a>
+          <a href="https://github.com/shakerwork1/KAIROS-Engine/blob/main/design_system.md"><span class="t-ar">نظام التصميم</span><span class="t-en">Design system</span></a>
+          <a href="KAIROS-Research-Dossier.pdf"><span class="t-ar">سجل الأدلة في الملف البحثي</span><span class="t-en">Provenance ledger in the dossier</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 — RESEARCH PAPERS
+         ============================================================ -->
+    <section class="section" id="papers" aria-labelledby="h-papers">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">04 —</span>
+          <h2 id="h-papers"><span class="t-ar">الأبحاث</span><span class="t-en">Research papers</span></h2>
+          <div class="rule-tab"></div>
+          <p class="section-lede">
+            <span class="t-ar">35 عملًا بحثيًا جرى التحقق من معرّفاتها عبر arXiv API وCrossref API (ديسمبر 2026): 12 بحثًا أساسيًا من القائمة العربية الأصلية، و4 مراسٍ معمارية، و19 عملًا موسّعًا. هذا السجل هو <strong>خريطة الأدبيات المحيطة بكايروس</strong> والتي تُغذّي خارطة طريقه — لا أرقام مقارنة ندّعيها. كايروس ليس نموذج VFI متعلَّمًا؛ بل أرضية قياس وتنسيق (تدفق حتمي + حاكم مواعيد + انضباط أدلة).</span>
+            <span class="t-en">35 works whose identifiers were verified through the arXiv API and Crossref API (December 2026): 12 core papers from the original Arabic dossier, 4 architecture anchors, and 19 extended works. This register is the <strong>literature map around KAIROS</strong> and the source of its roadmap — not comparative performance claims. KAIROS is not a learned VFI model; it is a measurement and coordination substrate (deterministic flow + deadline governor + provenance discipline).</span>
+          </p>
+        </div>
+
+        <div class="note note--coral">
+          <p>
+            <span class="t-ar"><strong>تصحيحات التحقق:</strong> ثلاثة معرّفات arXiv مطبوعة في الملف الأصلي كانت تشير إلى أوراق فيزياء/تحكّم لا علاقة لها بالموضوع — <span class="ltr">ExtraSS (2311.09725)</span>، <span class="ltr">BiFormer (2304.04393)</span>، <span class="ltr">Neural Supersampling (2007.00171)</span> — واستُبدلت بسجلات مُتحقَّق منها (<span class="ltr">DOI:10.1145/3610548.3618224</span>، <span class="ltr">arXiv:2304.02225</span>، <span class="ltr">DOI:10.1145/3386569.3392376</span>). كما ثُبّت <span class="ltr">ExtraNet</span> بمعرّف <span class="ltr">DOI:10.1145/3478513.3480531</span>. الملف الأصلي محفوظ دون تعديل في <a href="papers/KAIROS_Research_Papers_AR.pdf">docs/papers/</a>.</span>
+            <span class="t-en"><strong>Verification corrections:</strong> three arXiv IDs printed in the original dossier resolved to unrelated physics/control papers — ExtraSS (2311.09725), BiFormer (2304.04393), Neural Supersampling (2007.00171) — and were replaced with verified records (DOI:10.1145/3610548.3618224, arXiv:2304.02225, DOI:10.1145/3386569.3392376). ExtraNet, listed without an identifier, is now pinned by DOI:10.1145/3478513.3480531. The source dossier is preserved unmodified under <a href="papers/KAIROS_Research_Papers_AR.pdf">docs/papers/</a>.</span>
+          </p>
+        </div>
+
+        <h3 class="subhead"><span class="idx">4.1</span> <span class="t-ar">الأبحاث الاثنا عشر الأساسية</span><span class="t-en">The core twelve</span></h3>
+        <ol class="papers">
+          <li class="paper">
+            <span class="paper__no">01</span>
+            <div>
+              <h4 class="paper__title">Generalizable Implicit Motion Modeling for Video Frame Interpolation</h4>
+              <div class="paper__meta"><span>Zujin Guo, Wei Li, Chen Change Loy</span><span class="sep">·</span><span class="chip chip--neutral">NeurIPS 2024</span><span class="sep">·</span><span>arXiv:2407.08680</span></div>
+              <p class="paper__summary t-ar">يمثّل الحركة كحقل ضمني مستمر زمنيًا يقبل أي قيمة كسرية لـ t ويُعمَّم على مشاهد لم تُرَ أثناء التدريب — مرجع كايروس لسؤال: هل يمكن توليد الإطار عند أي t دون إعادة تدريب؟</p>
+              <p class="paper__summary t-en">Models motion as a continuous implicit field over time that accepts arbitrary fractional t and generalizes to unseen scenes — KAIROS's reference for the question: can a frame be generated at any t without retraining?</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/2407.08680">arXiv:2407.08680 ↗</a><a href="https://arxiv.org/pdf/2407.08680">PDF ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">02</span>
+            <div>
+              <h4 class="paper__title">VFIMamba: Video Frame Interpolation with State Space Models</h4>
+              <div class="paper__meta"><span>Guozhen Zhang, Chunxu Liu, Yutao Cui, Xiaotong Zhao, Kai Ma, Limin Wang</span><span class="sep">·</span><span class="chip chip--neutral">NeurIPS 2024</span><span class="sep">·</span><span>arXiv:2407.02315</span></div>
+              <p class="paper__summary t-ar">يستبدل الانتباه التربيعي بنماذج Mamba ثنائية الاتجاه بتعقيد خطّي O(N) في الطول الزمني، مخفضًا الذاكرة والكمون مقارنةً بالمحوّلات لا سيما في الحركات الكبيرة.</p>
+              <p class="paper__summary t-en">Replaces quadratic attention with bidirectional Mamba state-space models at linear O(N) temporal complexity, cutting memory and latency versus transformers, especially on large motion.</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/2407.02315">arXiv:2407.02315 ↗</a><a href="https://arxiv.org/pdf/2407.02315">PDF ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">03</span>
+            <div>
+              <h4 class="paper__title">ExtraSS: A Framework for Joint Spatial Super Sampling and Frame Extrapolation</h4>
+              <div class="paper__meta"><span>Songyin Wu, Sungye Kim, Zheng Zeng, Deepak Vembar, Sangeeta Jha, Anton Kaplanyan, Ling-Qi Yan</span><span class="sep">·</span><span class="chip chip--neutral">SIGGRAPH Asia 2023</span><span class="sep">·</span><span>DOI:10.1145/3610548.3618224</span></div>
+              <p class="paper__summary t-ar">يدمج التكبير المكاني (supersampling) والاستقراء الزمني في إطار واحد، ويُظهر أن الكمون المنخفض يعني تقاسم ميزانية الحساب بين المحورين — نموذج مفاهيمي مباشر لحاكم كايروس.</p>
+              <p class="paper__summary t-en">Joins spatial supersampling and temporal frame extrapolation in one framework and shows that low latency requires sharing one compute budget across both axes — a direct conceptual model for the KAIROS governor.</p>
+              <div class="paper__links"><a href="https://doi.org/10.1145/3610548.3618224">DOI:10.1145/3610548.3618224 ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">04</span>
+            <div>
+              <h4 class="paper__title">3D Gaussian Splatting for Real-Time Radiance Field Rendering</h4>
+              <div class="paper__meta"><span>Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, George Drettakis</span><span class="sep">·</span><span class="chip chip--neutral">SIGGRAPH 2023</span><span class="sep">·</span><span>arXiv:2308.04079</span></div>
+              <p class="paper__summary t-ar">إسقاط نقاط غاوسية ثلاثية الأبعاد قابلة للتفاضل يتجاوز 100 إطار/ثانية؛ يشير إلى اتجاه تكامل توليد الإطارات مع المشهد ثلاثي الأبعاد بدلًا من الشاشة المسطّحة (خارج نطاق v3.0.0).</p>
+              <p class="paper__summary t-en">Projects differentiable 3D Gaussians at over 100 fps; points to a future where frame synthesis integrates with the 3D scene rather than only a flat screen capture (beyond v3.0.0).</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/2308.04079">arXiv:2308.04079 ↗</a><a href="https://arxiv.org/pdf/2308.04079">PDF ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">05</span>
+            <div>
+              <h4 class="paper__title">Neuralangelo: High-Fidelity Neural Surface Reconstruction</h4>
+              <div class="paper__meta"><span>Zhaoshuo Li, Thomas Müller, Alex Evans, Russell H. Taylor, Mathias Unberath, Ming-Yu Liu, Chen-Hsuan Lin</span><span class="sep">·</span><span class="chip chip--neutral">CVPR 2023</span><span class="sep">·</span><span>arXiv:2306.03092</span></div>
+              <p class="paper__summary t-ar">إعادة بناء أسطح عصبية عالية الدقة بتمثيل هاش متعدد الدقات؛ يغذّي خط البحث «مصدر هندسي بدلًا من التقاط شاشة» ويحدد موقع كايروس في خريطة الرسوميات العصبية.</p>
+              <p class="paper__summary t-en">High-fidelity neural surface reconstruction with multi-resolution hash encoding; feeds the “geometry source instead of screen capture” research line and situates KAIROS on the neural-graphics map.</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/2306.03092">arXiv:2306.03092 ↗</a><a href="https://arxiv.org/pdf/2306.03092">PDF ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">06</span>
+            <div>
+              <h4 class="paper__title">BiFormer: Learning Bilateral Motion Estimation via Bilateral Transformer for 4K Video Frame Interpolation</h4>
+              <div class="paper__meta"><span>Junheum Park, Jintae Kim, Chang-Su Kim</span><span class="sep">·</span><span class="chip chip--neutral">CVPR 2023</span><span class="sep">·</span><span>arXiv:2304.02225</span></div>
+              <p class="paper__summary t-ar">تقدير حركة ثنائية بمحوّل هرمي موجَّه نحو الحركة يرفع الدقة إلى 4K؛ يوضح لماذا يفشل التدفق التقريبي في الحركات السريعة، ولذلك يعتمد كايروس بوابات ثقة واتساقًا أماميًا-خلفيًا وحارس تشوّه.</p>
+              <p class="paper__summary t-en">Bilateral motion estimation with a hierarchical motion-guided transformer up to 4K; shows why crude flow fails under fast motion, motivating KAIROS's confidence gates, forward-backward consistency and ghosting guard.</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/2304.02225">arXiv:2304.02225 ↗</a><a href="https://arxiv.org/pdf/2304.02225">PDF ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">07</span>
+            <div>
+              <h4 class="paper__title">Extracting Motion and Appearance via Inter-Frame Attention for Efficient Video Frame Interpolation</h4>
+              <div class="paper__meta"><span>Guozhen Zhang, Yuhan Zhu, Haonan Wang, Youxin Chen, Gangshan Wu, Limin Wang</span><span class="sep">·</span><span class="chip chip--neutral">CVPR 2023</span><span class="sep">·</span><span>arXiv:2303.00440</span></div>
+              <p class="paper__summary t-ar">يفصل ضمنيًا بين «أين يتحرك البكسل» (الحركة) و«كيف يبدو» (المظهر) داخل وحدة انتباه بين الإطارات؛ يقابله في كايروس فصل مزوّد التدفق عن نواة الاندماج.</p>
+              <p class="paper__summary t-en">Implicitly separates where a pixel moves (motion) from how it looks (appearance) inside one inter-frame attention module; mirrored in KAIROS by separating the flow provider from the warp kernel.</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/2303.00440">arXiv:2303.00440 ↗</a><a href="https://arxiv.org/pdf/2303.00440">PDF ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">08</span>
+            <div>
+              <h4 class="paper__title">Real-Time Intermediate Flow Estimation for Video Frame Interpolation</h4>
+              <div class="paper__meta"><span>Zhewei Huang, Tianyuan Zhang, Wen Heng, Boxin Shi, Shuchang Zhou</span><span class="sep">·</span><span class="chip chip--neutral">ECCV 2022</span><span class="sep">·</span><span>arXiv:2011.06294</span></div>
+              <p class="paper__summary t-ar">يقدّر التدفق الوسيط مباشرةً بشبكة IFNet هرمية خفيفة دون نماذج تدفق ضخمة، وصار خط الأساس العملي للاستيفاء في الزمن الفعلي على بطاقات المستهلك.</p>
+              <p class="paper__summary t-en">Estimates intermediate flow directly with a light hierarchical IFNet instead of large flow networks, becoming the practical real-time baseline on consumer GPUs.</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/2011.06294">arXiv:2011.06294 ↗</a><a href="https://arxiv.org/pdf/2011.06294">PDF ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">09</span>
+            <div>
+              <h4 class="paper__title">IFRNet: Intermediate Feature Refine Network for Efficient Frame Interpolation</h4>
+              <div class="paper__meta"><span>Lingtong Kong, Boyuan Jiang, Donghao Luo, Wenqing Chu, Xiaoming Huang, Ying Tai, Chengjie Wang, Jie Yang</span><span class="sep">·</span><span class="chip chip--neutral">CVPR 2022</span><span class="sep">·</span><span>arXiv:2205.14620</span></div>
+              <p class="paper__summary t-ar">مشفّر-فاكّ هرمي ثم تنقيح ميزات وسيطة على مستويات متعددة بكتل تدفق-اندماج خفيفة؛ يمثّل فلسفة «الهرمية ضمن ميزانية محددة» التي يتبناها كايروس.</p>
+              <p class="paper__summary t-en">A hierarchical encoder-decoder with multi-level intermediate feature refinement via lightweight flow-merge blocks; embodies the “hierarchy under a fixed budget” philosophy KAIROS adopts.</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/2205.14620">arXiv:2205.14620 ↗</a><a href="https://arxiv.org/pdf/2205.14620">PDF ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">10</span>
+            <div>
+              <h4 class="paper__title">ExtraNet: Real-time Extrapolated Rendering for Low-latency Gaming</h4>
+              <div class="paper__meta"><span>Jie Guo, Xihao Fu, Liqiang Lin, Hengjun Ma, Yanwen Guo, Shiqiu Liu, Ling-Qi Yan</span><span class="sep">·</span><span class="chip chip--neutral">ACM TOG 40(6) · SIGGRAPH Asia 2021</span><span class="sep">·</span><span>DOI:10.1145/3478513.3480531</span></div>
+              <p class="paper__summary t-ar">يستقرئ الإطار التالي من التاريخ المتاح دون انتظار الإطار القادم (صفر تأخير) بالاستعانة بخصائص المشهد؛ الأساس المفاهيمي المباشر لوضع التنافس في كايروس (t = 1.5 وحدّ استقراء يقاوم الانزياح).</p>
+              <p class="paper__summary t-en">Extrapolates the next frame from available history without waiting for the future frame (zero added latency), using scene attributes; the direct conceptual basis for KAIROS's Competitive mode (t = 1.5 with an anti-drift extrapolation clamp).</p>
+              <div class="paper__links"><a href="https://doi.org/10.1145/3478513.3480531">DOI:10.1145/3478513.3480531 ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">11</span>
+            <div>
+              <h4 class="paper__title">Neural Supersampling for Real-time Rendering</h4>
+              <div class="paper__meta"><span>Lei Xiao, Salah Nouri, Matt Chapman, Alexander Fix, Douglas Lanman, Anton Kaplanyan</span><span class="sep">·</span><span class="chip chip--neutral">ACM TOG 39(4) · SIGGRAPH 2020</span><span class="sep">·</span><span>DOI:10.1145/3386569.3392376</span></div>
+              <p class="paper__summary t-ar">تكبير 4× في الزمن الفعلي باستخدام نواقل الحركة المتاحة من المحرك بدل شبكة عمياء؛ يجسّد قيمة تبادل بيانات الحركة بين المحرك والطبقة المُولِّدة — جوهر بروتوكول KAIROS_SIDECAR_V1.</p>
+              <p class="paper__summary t-en">Real-time 4× supersampling fed by motion vectors supplied by the engine instead of a blind network; embodies the value of exchanging motion data between engine and synthesizer — the core idea of KAIROS_SIDECAR_V1.</p>
+              <div class="paper__links"><a href="https://doi.org/10.1145/3386569.3392376">DOI:10.1145/3386569.3392376 ↗</a></div>
+            </div>
+          </li>
+          <li class="paper">
+            <span class="paper__no">12</span>
+            <div>
+              <h4 class="paper__title">Super SloMo: High Quality Estimation of Multiple Intermediate Frames for Video Interpolation</h4>
+              <div class="paper__meta"><span>Huaizu Jiang, Deqing Sun, Varun Jampani, Ming-Hsuan Yang, Erik Learned-Miller, Jan Kautz</span><span class="sep">·</span><span class="chip chip--neutral">CVPR 2018</span><span class="sep">·</span><span>arXiv:1712.00080</span></div>
+              <p class="paper__summary t-ar">الصيغة التأسيسية للمجال: تدفق ثنائي الاتجاه، ثم اشتقاق تدفق وسيط، ثم انعكاس/اندماج مع تحسين تدريجي وتوليد أكثر من إطار وسطي؛ أصل صياغة §4 في الملف البحثي مع إضافة بوابات الثقة والاتساق.</p>
+              <p class="paper__summary t-en">The field's founding formulation: bidirectional flow, intermediate-flow derivation, warping/blending with progressive refinement and multi-frame synthesis; the root of the dossier's §4 formulation, extended in KAIROS with confidence and consistency gates.</p>
+              <div class="paper__links"><a href="https://arxiv.org/abs/1712.00080">arXiv:1712.00080 ↗</a><a href="https://arxiv.org/pdf/1712.00080">PDF ↗</a></div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ref-group">
+          <h3 class="subhead"><span class="idx">4.2</span> <span class="t-ar">أساسات التدفق والاندماج والاستيفاء</span><span class="t-en">Foundations: flow, splatting, interpolation</span></h3>
+          <ul class="ref-list">
+            <li>
+              <span><span class="ref-title">DAIN — <em>Depth-Aware Video Frame Interpolation</em></span> <span class="ref-meta">Wenbo Bao et al. · CVPR 2019</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/1904.00830">arXiv:1904.00830 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">RAFT — <em>Recurrent All-Pairs Field Transforms for Optical Flow</em></span> <span class="ref-meta">Zachary Teed, Jia Deng · ECCV 2020</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2003.12039">arXiv:2003.12039 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">FLAVR — <em>Flow-Agnostic Video Representations for Fast Frame Interpolation</em></span> <span class="ref-meta">Tarun Kalluri et al. · arXiv 2020</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2012.08512">arXiv:2012.08512 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">Softmax Splatting for Video Frame Interpolation</span> <span class="ref-meta">Simon Niklaus, Feng Liu · CVPR 2021</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2003.05534">arXiv:2003.05534 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">FILM — <em>Frame Interpolation for Large Motion</em></span> <span class="ref-meta">Fitsum Reda et al. · ECCV 2022</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2202.04901">arXiv:2202.04901 ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ref-group">
+          <h3 class="subhead"><span class="idx">4.3</span> <span class="t-ar">الاستقراء والتكبير في الزمن الفعلي — سياق</span><span class="t-en">Real-time extrapolation &amp; supersampling — context</span></h3>
+          <ul class="ref-list">
+            <li>
+              <span><span class="ref-title">PatchEX — <em>High-Quality Real-Time Temporal Supersampling through Patch-based Parallel Extrapolation</em></span> <span class="ref-meta">Akanksha Dixit, Smruti R. Sarangi · arXiv 2024</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2407.17501">arXiv:2407.17501 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">DLSS 4 — <em>Multi Frame Generation &amp; Transformer Architectures</em></span> <span class="ref-meta">NVIDIA Research · 2025</span></span>
+              <a class="ref-link" href="https://research.nvidia.com/labs/adlr/DLSS4/">research.nvidia.com ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">NVIDIA Optical Flow SDK</span> <span class="ref-meta">NVIDIA · developer documentation</span></span>
+              <a class="ref-link" href="https://developer.nvidia.com/opticalflow-sdk">developer.nvidia.com ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ref-group">
+          <h3 class="subhead"><span class="idx">4.4</span> <span class="t-ar">مراسٍ معمارية (المعماريات العشر)</span><span class="t-en">Architecture anchors (the ten paradigms)</span></h3>
+          <ul class="ref-list">
+            <li>
+              <span><span class="ref-title">Instant-NGP — <em>Instant Neural Graphics Primitives with a Multiresolution Hash Encoding</em></span> <span class="ref-meta">Thomas Müller et al. · SIGGRAPH 2022</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2201.05989">arXiv:2201.05989 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">RepVGG — <em>Making VGG-style ConvNets Great Again</em></span> <span class="ref-meta">Xiaohan Ding et al. · CVPR 2021</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2101.03697">arXiv:2101.03697 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">ConvNeXt — <em>A ConvNet for the 2020s</em></span> <span class="ref-meta">Zhuang Liu et al. · CVPR 2022</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2201.03545">arXiv:2201.03545 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">TimeLens — <em>Event-based Video Frame Interpolation</em></span> <span class="ref-meta">Stepan Tulyakov et al. · ICCV 2021</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2106.07286">arXiv:2106.07286 ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ref-group">
+          <h3 class="subhead"><span class="idx">4.5</span> <span class="t-ar">حدود توليدية وناشئة</span><span class="t-en">Generative &amp; emerging frontiers</span></h3>
+          <ul class="ref-list">
+            <li>
+              <span><span class="ref-title">EDEN — <em>Enhanced Diffusion for High-quality Large-motion Video Frame Interpolation</em></span> <span class="ref-meta">Zihao Zhang et al. · CVPR 2025</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2503.15831">arXiv:2503.15831 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">Arbitrary Generative Video Interpolation</span> <span class="ref-meta">Guozhen Zhang et al. · arXiv 2025</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2510.00578">arXiv:2510.00578 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">SG-RIFE — <em>Semantic-Guided Real-Time Intermediate Flow Estimation with Diffusion-Competitive Perceptual Quality</em></span> <span class="ref-meta">Pan Ben Wong et al. · arXiv 2025</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2512.18241">arXiv:2512.18241 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">ANVIL — <em>Accelerator-Native Video Interpolation via Codec Motion Vector Priors</em></span> <span class="ref-meta">Shibo Liu · arXiv 2026</span></span>
+              <a class="ref-link" href="https://arxiv.org/abs/2603.26835">arXiv:2603.26835 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">ATM-VFI — <em>Exploiting Attention-to-Motion via Transformer for Versatile Video Frame Interpolation</em></span> <span class="ref-meta">Chee-Kim Gan et al. · ICASSP 2025</span></span>
+              <a class="ref-link" href="https://doi.org/10.1109/ICASSP49660.2025.10890198">DOI:10.1109/ICASSP49660.2025.10890198 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">Consecutive Frame Extrapolation with Predictive Sparse Shading</span> <span class="ref-meta">Zhizhen Wu et al. · ACM TOG 44(6), 2025</span></span>
+              <a class="ref-link" href="https://doi.org/10.1145/3763363">DOI:10.1145/3763363 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">PWM-VFI — <em>Multi-scale Partitioned Window Mamba for Video Frame Interpolation</em></span> <span class="ref-meta">Shijie Fan et al. · Knowledge-Based Systems 352, 2026</span></span>
+              <a class="ref-link" href="https://doi.org/10.1016/j.knosys.2026.116993">DOI:10.1016/j.knosys.2026.116993 ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ref-group">
+          <h3 class="subhead"><span class="idx">4.6</span> <span class="t-ar">مراجعات ودوريات 2025–2026</span><span class="t-en">Surveys &amp; journal literature 2025–2026</span></h3>
+          <ul class="ref-list">
+            <li>
+              <span><span class="ref-title">A systematic survey on video frame interpolation: Advances, challenges, and future directions</span> <span class="ref-meta">Xiaowan Huang et al. · Expert Systems with Applications 304, 2026</span></span>
+              <a class="ref-link" href="https://doi.org/10.1016/j.eswa.2025.130660">DOI:10.1016/j.eswa.2025.130660 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">Enhancing video smoothness and clarity: A unified survey of frame interpolation, super-resolution, and space–time super-resolution</span> <span class="ref-meta">Zichen Zhu et al. · Displays 94, 2026</span></span>
+              <a class="ref-link" href="https://doi.org/10.1016/j.displa.2026.103473">DOI:10.1016/j.displa.2026.103473 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">Causal RGB Video Frame Rate Up-Conversion Method Using Inter-Event Frame Optical Flow Estimation</span> <span class="ref-meta">Youngwook Kim et al. · Journal of Broadcast Engineering 30(5), 2025</span></span>
+              <a class="ref-link" href="https://doi.org/10.5909/JBE.2025.30.5.795">DOI:10.5909/JBE.2025.30.5.795 ↗</a>
+            </li>
+            <li>
+              <span><span class="ref-title">Higher-order motion calibration and sparsity based outlier correction for video FRUC</span> <span class="ref-meta">Jiale He et al. · Signal Processing: Image Communication 138, 2025</span></span>
+              <a class="ref-link" href="https://doi.org/10.1016/j.image.2025.117327">DOI:10.1016/j.image.2025.117327 ↗</a>
+            </li>
+          </ul>
+        </div>
+
+        <p class="meta-links">
+          <a href="RESEARCH_PAPERS.md"><span class="t-ar">السجل الكامل ثنائي اللغة (RESEARCH_PAPERS.md)</span><span class="t-en">Full bilingual register (RESEARCH_PAPERS.md)</span></a>
+          <a href="references.bib"><span class="t-ar">BibTeX — 35 مدخلًا</span><span class="t-en">BibTeX — 35 entries</span></a>
+          <a href="papers/KAIROS_Research_Papers_AR.pdf"><span class="t-ar">القائمة العربية الأصلية (PDF)</span><span class="t-en">Original Arabic dossier (PDF)</span></a>
+          <a href="papers/README.md"><span class="t-ar">ملاحظة التحقق</span><span class="t-en">Verification note</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 — ARTIFACTS
+         ============================================================ -->
+    <section class="section" id="artifacts" aria-labelledby="h-artifacts">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">05 —</span>
+          <h2 id="h-artifacts"><span class="t-ar">الملفات والتحميلات</span><span class="t-en">Artifacts &amp; downloads</span></h2>
+          <div class="rule-tab"></div>
+          <p class="section-lede">
+            <span class="t-ar">كل وثيقة هنا مولَّدة مباشرةً من ملفات JSON المحفوظة في المستودع عبر <span class="ltr">tools/make_charts.py</span> و<span class="ltr">tools/make_docs.py</span> — لا أرقام مكتوبة يدويًا. الملفات القابلة للتنزيل تقيم بجوار هذه الصفحة، والحزمة المحمولة مرفقة بإصدار GitHub.</span>
+            <span class="t-en">Every document here is generated directly from the JSON artifacts tracked in the repository by tools/make_charts.py and tools/make_docs.py — no hand-typed numbers. Downloadable files live next to this page; the portable package is attached to the GitHub Release.</span>
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">PDF</span><span class="card__meta">13 pages</span></div>
+            <h3><span class="t-ar">الملف البحثي الكامل</span><span class="t-en">Full research dossier</span></h3>
+            <p><span class="t-ar">ملخص عربي وإنجليزي، منهجية، صياغة رياضية، جداول النتائج، تهديدات الصلاحية، سجل الأدلة، و35 مرجعًا.</span><span class="t-en">Arabic and English abstracts, methodology, mathematical formulation, result tables, threats to validity, provenance ledger and 35 references.</span></p>
+            <div class="card__links"><a class="card__link" href="KAIROS-Research-Dossier.pdf">KAIROS-Research-Dossier.pdf ↓</a></div>
+          </article>
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">DOCX</span><span class="card__meta">editable</span></div>
+            <h3><span class="t-ar">الملف البحثي — Word</span><span class="t-en">Research dossier — Word</span></h3>
+            <p><span class="t-ar">النسخة المصدرية القابلة للتحرير من الملف البحثي (نفس المحتوى والصور).</span><span class="t-en">Editable source version of the dossier (same content and figures).</span></p>
+            <div class="card__links"><a class="card__link" href="KAIROS-Research-Dossier.docx">KAIROS-Research-Dossier.docx ↓</a></div>
+          </article>
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">PDF</span><span class="card__meta">13 slides</span></div>
+            <h3><span class="t-ar">العرض التقديمي</span><span class="t-en">Presentation deck</span></h3>
+            <p><span class="t-ar">13 شريحة: المشكلة، المعمارية، الحاكم، النتائج، سجل الأدلة، والأبحاث.</span><span class="t-en">13 slides: problem, architecture, governor, results, provenance ledger, and related research.</span></p>
+            <div class="card__links"><a class="card__link" href="KAIROS-Presentation.pdf">KAIROS-Presentation.pdf ↓</a></div>
+          </article>
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">PPTX</span><span class="card__meta">editable</span></div>
+            <h3><span class="t-ar">العرض التقديمي — PowerPoint</span><span class="t-en">Presentation — PowerPoint</span></h3>
+            <p><span class="t-ar">النسخة المصدرية القابلة للتحرير من العرض التقديمي.</span><span class="t-en">Editable source version of the presentation deck.</span></p>
+            <div class="card__links"><a class="card__link" href="KAIROS-Presentation.pptx">KAIROS-Presentation.pptx ↓</a></div>
+          </article>
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">MD</span><span class="card__meta">AR / EN</span></div>
+            <h3><span class="t-ar">سجل الأبحاث</span><span class="t-en">Research register</span></h3>
+            <p><span class="t-ar">12 بحثًا أساسيًا + 10 معماريات + 19 عملًا موسّعًا، مع سجل التحقق والتصحيحات ومسارات قراءة مقترحة.</span><span class="t-en">12 core papers, 10 architecture paradigms and 19 extended works, with verification ledger, corrections and reading paths.</span></p>
+            <div class="card__links"><a class="card__link" href="RESEARCH_PAPERS.md">RESEARCH_PAPERS.md ↓</a><a class="card__link" href="papers/README.md">papers/README.md ↓</a></div>
+          </article>
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">BIB</span><span class="card__meta">35 entries</span></div>
+            <h3><span class="t-ar">المراجع — BibTeX</span><span class="t-en">Bibliography — BibTeX</span></h3>
+            <p><span class="t-ar">35 مدخلًا مُتحقَّقًا عبر arXiv وCrossref، جاهزة للاستيراد في LaTeX أو Zotero.</span><span class="t-en">35 entries verified through arXiv and Crossref, ready to import into LaTeX or Zotero.</span></p>
+            <div class="card__links"><a class="card__link" href="references.bib">references.bib ↓</a></div>
+          </article>
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">PDF</span><span class="card__meta">2 pages · archival</span></div>
+            <h3><span class="t-ar">القائمة العربية الأصلية</span><span class="t-en">Original Arabic dossier</span></h3>
+            <p><span class="t-ar">«قائمة أبحاث رفع الفريمات والتكبير الفوري» محفوظة كما هي؛ التصحيحات مطبّقة في جميع المشتقات.</span><span class="t-en">The original two-page Arabic dossier, preserved as-is; identifier corrections are applied in every derived document.</span></p>
+            <div class="card__links"><a class="card__link" href="papers/KAIROS_Research_Papers_AR.pdf">KAIROS_Research_Papers_AR.pdf ↓</a></div>
+          </article>
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">ZIP</span><span class="card__meta">Windows x64</span></div>
+            <h3><span class="t-ar">الحزمة المحمولة الكاملة</span><span class="t-en">Portable Windows package</span></h3>
+            <p><span class="t-ar"><span class="ltr">bin/kairos.exe</span> + ملفات التشغيل + المصدر + القياسات + الوثائق + الأدوات؛ بدون <span class="ltr">.git</span> أو <span class="ltr">target/</span>.</span><span class="t-en">bin/kairos.exe, launchers, source, benchmarks, documents and tools; no .git or target/ caches.</span></p>
+            <div class="card__links"><a class="card__link" href="https://github.com/shakerwork1/KAIROS-Engine/releases/tag/v3.0.0">Release v3.0.0 asset ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card__top"><span class="card__glyph">JSON</span><span class="card__meta">tracked evidence</span></div>
+            <h3><span class="t-ar">الأدلة المقاسة والرسوم</span><span class="t-en">Measured evidence &amp; figures</span></h3>
+            <p><span class="t-ar">ملفات JSON الخمسة الرسمية وبيان الرسوم في المستودع؛ كل جدول ووثيقة تُقرأ منها.</span><span class="t-en">The five official benchmark JSON runs and the chart manifest in the repository; every table and document reads from them.</span></p>
+            <div class="card__links"><a class="card__link" href="https://github.com/shakerwork1/KAIROS-Engine/tree/main/benchmarks">benchmarks/ ↗</a><a class="card__link" href="charts/chart_manifest.json">chart_manifest.json ↓</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06 — QUICK START & REPRODUCIBILITY
+         ============================================================ -->
+    <section class="section" id="quickstart" aria-labelledby="h-quickstart">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">06 —</span>
+          <h2 id="h-quickstart"><span class="t-ar">البدء السريع وإعادة الإنتاج</span><span class="t-en">Quick start &amp; reproducibility</span></h2>
+          <div class="rule-tab"></div>
+          <p class="section-lede">
+            <span class="t-ar">لا يتطلب تشغيل المحرّك تثبيت Rust: الحزمة المحمولة تضم <span class="ltr">bin\kairos.exe</span>. الأوامر التالية تعيد إنتاج كل ملف JSON مستشهد به في هذا الموقع (Windows 10/11 x64، وVulkan متاح لـ <span class="ltr">bench --gpu</span>).</span>
+            <span class="t-en">Running the engine does not require a Rust toolchain: the portable package ships bin\kairos.exe. The commands below reproduce every JSON artifact cited on this site (Windows 10/11 x64; Vulkan available for bench --gpu).</span>
+          </p>
+        </div>
+
+<pre class="codeblock"><code><span class="c">:: 1) Hardware, adapters, budgets and design boundaries</span>
+bin\kairos.exe info
+
+<span class="c">:: 2) Full v3 GPU matrix - 5 cases x 120 frames</span>
+bin\kairos.exe bench --gpu --frames 120 --out benchmarks\results_v3_gpu.json
+
+<span class="c">:: 3) Live control loop - real screen, auto mode, 15 s (CPU reference path)</span>
+bin\kairos.exe live --mode auto --source screen --seconds 15 --out benchmarks\live_v3_auto.json
+
+<span class="c">:: 4) Deterministic semantic-stress harness - synthetic, 12 s</span>
+bin\kairos.exe live --mode auto --source synthetic --seconds 12 --semantic-stress --out benchmarks\live_v3_semantic_stress.json
+
+<span class="c">:: 5) Regenerate figures, dossier and slides from the tracked JSON</span>
+python tools\make_charts.py
+python tools\make_docs.py</code></pre>
+
+        <p class="table-note">
+          <span class="t-ar"><strong>ملفات التشغيل الجاهزة:</strong> <span class="ltr">run_info.bat</span>، <span class="ltr">run_gpu_bench.bat</span>، <span class="ltr">run_live_gpu.bat</span>، <span class="ltr">run_auto_semantic_test.bat</span>. <strong>إعادة البناء من المصدر:</strong> <span class="ltr">cargo build --release -p kairos-cli</span> (Rust stable، سلسلة أدوات MSVC). <strong>أدوات الوثائق:</strong> Python 3.11+ مع <span class="ltr">matplotlib</span> و<span class="ltr">python-docx</span> و<span class="ltr">python-pptx</span>؛ لا تُكتب أي أرقام أداء يدويًا في السكربتات.</span>
+          <span class="t-en"><strong>Ready-made launchers:</strong> run_info.bat, run_gpu_bench.bat, run_live_gpu.bat, run_auto_semantic_test.bat. <strong>Rebuild from source:</strong> cargo build --release -p kairos-cli (Rust stable, MSVC toolchain). <strong>Document tooling:</strong> Python 3.11+ with matplotlib, python-docx and python-pptx; no performance number is hand-typed in the scripts.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07 — CITATION
+         ============================================================ -->
+    <section class="section" id="citation" aria-labelledby="h-citation">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-index">07 —</span>
+          <h2 id="h-citation"><span class="t-ar">الاقتباس والترخيص</span><span class="t-en">Citation &amp; license</span></h2>
+          <div class="rule-tab"></div>
+          <p class="section-lede">
+            <span class="t-ar">إن استخدمت كايروس في عمل أكاديمي أو هندسي، يُرجى الاقتباس بالصيغة أدناه. المشروع مرخّص بـ MIT © 2026 شاكر أحمد توفيق العاروري — جامعة عمان العربية.</span>
+            <span class="t-en">If you use KAIROS in academic or engineering work, please cite it as below. The project is MIT licensed © 2026 Shaker Ahmed Tawfiq Al-Aroury — Amman Arab University.</span>
+          </p>
+        </div>
+        <div class="cite-bar">
+          <span class="label">BibTeX · CITATION.cff</span>
+          <button class="copy-btn" type="button" data-copy="cite-code" data-label-ar="نسخ الاقتباس إلى الحافظة" data-label-en="Copy citation to clipboard" aria-label="نسخ الاقتباس إلى الحافظة">
+            <span class="copy-idle"><span class="t-ar">نسخ</span><span class="t-en">Copy</span></span>
+            <span class="copy-done"><span class="t-ar">تم النسخ ✓</span><span class="t-en">Copied ✓</span></span>
+          </button>
+        </div>
+<pre class="cite-pre" id="cite-code">@software{alaroury2026kairos,
+  author       = {Al-Aroury, Shaker Ahmed Tawfiq},
+  title        = {KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs},
+  year         = {2026},
+  version      = {3.0.0},
+  institution  = {Amman Arab University},
+  license      = {MIT},
+  url          = {https://github.com/shakerwork1/KAIROS-Engine},
+  note         = {Applied research preprint and open-source Rust engine}
+}</pre>
+        <p class="meta-links">
+          <a href="https://github.com/shakerwork1/KAIROS-Engine/blob/main/CITATION.cff">CITATION.cff ↗</a>
+          <a href="https://github.com/shakerwork1/KAIROS-Engine/blob/main/codemeta.json">codemeta.json ↗</a>
+          <a href="https://github.com/shakerwork1/KAIROS-Engine/blob/main/.zenodo.json"><span class="ltr">.zenodo.json ↗</span></a>
+          <a href="references.bib">references.bib</a>
+          <a href="https://github.com/shakerwork1/KAIROS-Engine/releases/tag/v3.0.0"><span class="t-ar">ملاحظات الإصدار</span><span class="t-en">Release notes</span> ↗</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="#top" aria-label="KAIROS — top">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">KAIROS</span>
+            <span class="brand__ar">كايروس</span>
+            <span class="brand__ver">v3.0.0</span>
+          </a>
+          <p class="footer__author">
+            <span class="t-ar"><strong>شاكر أحمد توفيق العاروري</strong> — باحث مرحلة البكالوريوس، بكالوريوس علوم البيانات والذكاء الاصطناعي، جامعة عمان العربية، عمّان، الأردن.</span>
+            <span class="t-en"><strong>Shaker Ahmed Tawfiq Al-Aroury</strong> — Undergraduate Researcher, B.Sc. in Data Science and Artificial Intelligence, Amman Arab University, Amman, Jordan.</span>
+          </p>
+          <p><span class="t-ar">محرّك بحثي مفتوح المصدر — رخصة MIT.</span><span class="t-en">Open-source research engine — MIT License.</span></p>
+        </div>
+        <div>
+          <h4>Contents</h4>
+          <ul>
+            <li><a href="#benchmarks"><span class="t-ar">القياسات</span><span class="t-en">Measurements</span></a></li>
+            <li><a href="#governor"><span class="t-ar">الحاكم والتلمترية</span><span class="t-en">Governor &amp; telemetry</span></a></li>
+            <li><a href="#architecture"><span class="t-ar">البنية وسجل الأدلة</span><span class="t-en">Architecture &amp; provenance</span></a></li>
+            <li><a href="#papers"><span class="t-ar">الأبحاث</span><span class="t-en">Research papers</span></a></li>
+            <li><a href="#artifacts"><span class="t-ar">الملفات</span><span class="t-en">Artifacts</span></a></li>
+            <li><a href="#quickstart"><span class="t-ar">البدء السريع</span><span class="t-en">Quick start</span></a></li>
+            <li><a href="#citation"><span class="t-ar">الاقتباس</span><span class="t-en">Citation</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>External</h4>
+          <ul>
+            <li><a href="https://github.com/shakerwork1/KAIROS-Engine">GitHub repository ↗</a></li>
+            <li><a href="https://github.com/shakerwork1/KAIROS-Engine/releases/tag/v3.0.0">Release v3.0.0 ↗</a></li>
+            <li><a href="https://github.com/shakerwork1/KAIROS-Engine/blob/main/README.md">README.md ↗</a></li>
+            <li><a href="https://github.com/shakerwork1/KAIROS-Engine/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md ↗</a></li>
+            <li><a href="https://github.com/shakerwork1/KAIROS-Engine/blob/main/design_system.md">design_system.md ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__base">
+        <span class="ltr">© 2026 Shaker Ahmed Tawfiq Al-Aroury · MIT License</span>
+        <span class="ltr">LAST UPDATED · 2026-12-30 · KAIROS v3.0.0</span>
+        <span><span class="t-ar">اللغة:</span><span class="t-en">Language:</span> <a href="?lang=ar">العربية</a> · <a href="?lang=en">English</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

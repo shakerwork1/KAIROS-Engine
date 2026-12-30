@@ -1,0 +1,89 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "https://github.com/shakerwork1/KAIROS-Engine",
+  "name": "KAIROS",
+  "alternateName": "KAIROS Engine",
+  "version": "3.0.0",
+  "datePublished": "2026-12-28",
+  "dateCreated": "2026-12-05",
+  "description": "KAIROS is a Ring-3, user-mode Rust research engine for real-time frame synthesis and low-latency presentation on hybrid-laptop GPU topologies. v3.0.0 measures a wgpu/Vulkan compute pipeline (GPU-timestamped kernel means 0.645-2.157 ms; 1.21x-4.99x faster than v2 at identical PSNR/SSIM), a predictive multi-signal deadline governor with semantic auto switching and dwell/ramp guards, a live control loop exercised on the CPU reference path, and a KAIROS_SIDECAR_V1 engine-integration protocol, under an explicit MEASURED / IMPLEMENTED / DESIGNED provenance discipline.",
+  "shortDescription": "Real-time frame synthesis and low-latency presentation engine for hybrid-laptop GPUs (Rust, wgpu/Vulkan).",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "codeRepository": "https://github.com/shakerwork1/KAIROS-Engine",
+  "issueTracker": "https://github.com/shakerwork1/KAIROS-Engine/issues",
+  "url": "https://shakerwork1.github.io/KAIROS-Engine/",
+  "downloadUrl": "https://github.com/shakerwork1/KAIROS-Engine/releases/tag/v3.0.0",
+  "readme": "https://github.com/shakerwork1/KAIROS-Engine/blob/main/README.md",
+  "softwareHelp": "https://shakerwork1.github.io/KAIROS-Engine/",
+  "programmingLanguage": ["Rust", "WGSL", "Python (document tooling)"],
+  "applicationCategory": "Computer Vision / Real-Time Systems",
+  "operatingSystem": ["Windows 10", "Windows 11"],
+  "processorRequirements": "x86_64; Vulkan-capable GPU for bench --gpu (measured on NVIDIA GeForce RTX 3050 6GB Laptop GPU)",
+  "runtimePlatform": "wgpu 22 / Vulkan",
+  "softwareRequirements": ["Windows 10/11 x64", "Vulkan driver (for GPU benchmark)", "Python 3.11+ with matplotlib, python-docx, python-pptx (optional, to regenerate documents)"],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://github.com/shakerwork1",
+      "givenName": "Shaker Ahmed Tawfiq",
+      "familyName": "Al-Aroury",
+      "alternateName": "شاكر أحمد توفيق العاروري",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Amman Arab University",
+        "alternateName": "جامعة عمان العربية"
+      },
+      "email": "shaker@ammanu.edu.jo"
+    }
+  ],
+  "maintainer": [
+    {
+      "@type": "Person",
+      "givenName": "Shaker Ahmed Tawfiq",
+      "familyName": "Al-Aroury",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Amman Arab University"
+      }
+    }
+  ],
+  "keywords": [
+    "frame synthesis",
+    "video frame interpolation",
+    "optical flow",
+    "real-time rendering",
+    "low latency",
+    "deadline governor",
+    "wgpu",
+    "Vulkan",
+    "DXGI",
+    "CASO",
+    "Rust",
+    "hybrid laptop GPU",
+    "research software"
+  ],
+  "relatedLink": [
+    "https://shakerwork1.github.io/KAIROS-Engine/",
+    "https://github.com/shakerwork1/KAIROS-Engine/blob/main/docs/KAIROS-Research-Dossier.pdf",
+    "https://github.com/shakerwork1/KAIROS-Engine/blob/main/docs/RESEARCH_PAPERS.md"
+  ],
+  "referencePublication": [
+    {
+      "@type": "Report",
+      "name": "KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs",
+      "datePublished": "2026",
+      "url": "https://github.com/shakerwork1/KAIROS-Engine/blob/main/docs/KAIROS-Research-Dossier.pdf",
+      "author": [
+        {
+          "@type": "Person",
+          "givenName": "Shaker Ahmed Tawfiq",
+          "familyName": "Al-Aroury"
+        }
+      ]
+    }
+  ],
+  "citation": [
+    "Al-Aroury, S. A. T. (2026). KAIROS: A Real-Time Frame Synthesis and Low-Latency Presentation Engine for Hybrid-Laptop GPUs (Version 3.0.0) [Computer software]. Amman Arab University. https://github.com/shakerwork1/KAIROS-Engine"
+  ]
+}
